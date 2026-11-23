@@ -1,0 +1,79 @@
+.dialog-pane {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #E2E4F3;
+    -fx-border-width: 1.5;
+    -fx-padding: 8;
+    -fx-effect: dropshadow(gaussian, rgba(58, 12, 163, 0.16), 24, 0.2, 0, 6);
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #F2EFFE;
+    -fx-background-radius: 16 16 0 0;
+    -fx-padding: 18 22;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #3A0CA3;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane > .content.label,
+.dialog-pane .label {
+    -fx-text-fill: #3B3E54;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-radius: 12;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.dialog-pane .button-bar .button:default {
+    -fx-background-color: #3A0CA3;
+    -fx-text-fill: #FFFFFF;
+}
+
+.dialog-pane .button-bar .button:default:hover {
+    -fx-background-color: #560BAD;
+}
+
+.dialog-pane .button-bar .button:cancel {
+    -fx-background-color: #F1F2F8;
+    -fx-text-fill: #5C607A;
+}
+
+.info-alert .header-panel { -fx-background-color: #EFE9FA; }
+.info-alert .header-panel .label { -fx-text-fill: #560BAD; }
+
+.confirm-alert .header-panel { -fx-background-color: #E3FBF8; }
+.confirm-alert .header-panel .label { -fx-text-fill: #0B6E64; }
+
+.warning-alert .header-panel { -fx-background-color: #FFF8E6; }
+.warning-alert .header-panel .label { -fx-text-fill: #B45309; }
+
+.error-alert .header-panel { -fx-background-color: #FFF0F3; }
+.error-alert .header-panel .label { -fx-text-fill: #D90429; }
+
+.dialog-pane .text-field,
+.dialog-pane .password-field,
+.dialog-pane .text-area {
+    -fx-background-color: #F8F9FC;
+    -fx-border-color: #DCD6F2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10 14;
+    -fx-font-size: 14px;
+}
+
+.dialog-pane .text-field:focused,
+.dialog-pane .text-area:focused {
+    -fx-border-color: #560BAD;
+    -fx-background-color: #FFFFFF;
+}

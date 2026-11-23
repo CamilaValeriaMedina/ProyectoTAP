@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox alignment="CENTER" spacing="20" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.consultasmedicas.AuthenticationController"
+      stylesheets="@css/authentication.css" maxHeight="Infinity" maxWidth="Infinity" fillWidth="false">
+
+    <HBox alignment="CENTER" spacing="14">
+        <FontIcon iconLiteral="fas-heartbeat" iconSize="40" iconColor="#1EE3CF"/>
+        <Label text="HealthTrack Community" styleClass="text-title"/>
+    </HBox>
+
+    <GridPane styleClass="auth-main-card" maxWidth="960">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="42"/>
+            <ColumnConstraints percentWidth="58"/>
+        </columnConstraints>
+
+        <VBox spacing="22" alignment="CENTER" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="auth-section1">
+            <VBox alignment="TOP_CENTER" spacing="12">
+                <Label text="Monitoreo Clínico Integral" styleClass="text-subtitle1"/>
+                <Label text="Conectamos pacientes, médicos especialistas y familiares en tiempo real para un seguimiento médico seguro, preventivo y continuo."
+                       fx:id="aboutUsLabel" maxWidth="Infinity" wrapText="true" styleClass="text-subtitle2"/>
+            </VBox>
+
+            <Separator opacity="0.25"/>
+
+            <VBox spacing="12" alignment="CENTER">
+                <Label text="Seleccione su perfil" styleClass="text_subtitle3"/>
+
+                <Button text="Iniciar sesión" fx:id="showLoginBtn" onAction="#showLogin" styleClass="section-button">
+                    <graphic><FontIcon iconLiteral="fas-sign-in-alt" iconColor="#92F2E8"/></graphic>
+                </Button>
+
+                <Button text="Registrarse como médico" fx:id="showDoctorRegisterBtn" onAction="#showDoctorRegister" styleClass="section-button">
+                    <graphic><FontIcon iconLiteral="fas-user-md" iconColor="#92F2E8"/></graphic>
+                </Button>
+
+                <Button text="Registrarse como paciente" fx:id="showPatientRegisterBtn" onAction="#showPatientRegister" styleClass="section-button">
+                    <graphic><FontIcon iconLiteral="fas-user-injured" iconColor="#92F2E8"/></graphic>
+                </Button>
+
+                <Button text="Registrarse como familiar" fx:id="showFamilyRegisterBtn" onAction="#showFamilyRegister" styleClass="section-button">
+                    <graphic><FontIcon iconLiteral="fas-users" iconColor="#92F2E8"/></graphic>
+                </Button>
+            </VBox>
+        </VBox>
+
+        <StackPane GridPane.vgrow="NEVER" fx:id="formsSection" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="auth-section2">
+
+            <VBox alignment="CENTER" fx:id="userLoginForm" spacing="16" styleClass="authentication-form" fillWidth="false">
+                <FontIcon iconLiteral="fas-shield-alt" iconSize="36" iconColor="#3A0CA3"/>
+                <Label text="Bienvenido de nuevo" styleClass="text-subtitle1"/>
+
+                <GridPane alignment="CENTER">
+                    <Label text="Correo electrónico" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label text="Contraseña" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="loginEmailField" promptText="ejemplo@correo.com" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <PasswordField fx:id="loginPasswordField" promptText="••••••••" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Button fx:id="loginBtn" text=" Iniciar sesión" onAction="#login">
+                    <graphic><FontIcon iconLiteral="fas-sign-in-alt" styleClass="button-icon"/></graphic>
+                </Button>
+            </VBox>
+
+            <VBox alignment="CENTER" fx:id="doctorRegisterForm" spacing="14" styleClass="authentication-form" fillWidth="false" visible="false">
+                <Label text="Registro de Médico Especialista" styleClass="text-subtitle1"/>
+
+                <GridPane alignment="CENTER">
+                    <Label text="Email profesional" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label text="Especialidad" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label text="Contraseña" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="doctorEmailField" promptText="dr.nombre@clinica.com" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <TextField fx:id="doctorNameField" promptText="Dr. Juan Pérez" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <TextField fx:id="doctorSpecializationField" promptText="Cardiología, Medicina General..." GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <PasswordField fx:id="doctorPasswordField" promptText="Mínimo 8 caracteres" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Button fx:id="registerDoctorBtn" text=" Solicitar Registro" onAction="#registerDoctor">
+                    <graphic><FontIcon iconLiteral="fas-user-plus" styleClass="button-icon"/></graphic>
+                </Button>
+            </VBox>
+
+            <VBox alignment="CENTER" fx:id="patientRegisterForm" spacing="14" styleClass="authentication-form" fillWidth="false" visible="false">
+                <Label text="Registro de Paciente" styleClass="text-subtitle1"/>
+
+                <GridPane alignment="CENTER">
+                    <Label text="Email" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label text="Contraseña" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="patientEmailField" promptText="paciente@correo.com" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <TextField fx:id="patientNameField" promptText="María García" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <PasswordField fx:id="patientPasswordField" promptText="Mínimo 8 caracteres" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Button fx:id="registerPatientBtn" text=" Crear Cuenta" onAction="#registerPatient">
+                    <graphic><FontIcon iconLiteral="fas-user-plus" styleClass="button-icon"/></graphic>
+                </Button>
+            </VBox>
+
+            <VBox alignment="CENTER" fx:id="familyRegisterForm" spacing="14" styleClass="authentication-form" fillWidth="false" visible="false">
+                <Label text="Registro de Familiar / Tutor" styleClass="text-subtitle1"/>
+
+                <GridPane alignment="CENTER">
+                    <Label text="Email" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label text="Contraseña" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="familyEmailField" promptText="familiar@correo.com" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <TextField fx:id="familyNameField" promptText="Carlos López" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <PasswordField fx:id="familyPasswordField" promptText="Mínimo 8 caracteres" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Button fx:id="registerFamilyBtn" text=" Crear Cuenta" onAction="#registerFamily">
+                    <graphic><FontIcon iconLiteral="fas-user-plus" styleClass="button-icon"/></graphic>
+                </Button>
+            </VBox>
+        </StackPane>
+    </GridPane>
+</VBox>

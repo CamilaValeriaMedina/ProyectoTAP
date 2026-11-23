@@ -1,0 +1,220 @@
+.root {
+    -fx-font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+    -fx-background-color: #F9F6FC;
+}
+
+.area-principal,
+#mainContent,
+#mainScrollPane,
+#mainScrollPane > .viewport {
+    -fx-background-color: #F9F6FC;
+}
+
+.menu-lateral {
+    -fx-background-color: linear-gradient(to bottom, #7209B7, #530687);
+    -fx-border-color: rgba(255, 255, 255, 0.14);
+    -fx-border-width: 0 1 0 0;
+}
+
+.icon-perfil {
+    -fx-icon-color: #92F2E8;
+}
+
+.icono-menu {
+    -fx-icon-color: #92F2E8;
+    -fx-icon-size: 16px;
+}
+
+.nombre-familiar {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.rol-usuario {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #92F2E8;
+    -fx-background-color: rgba(146, 242, 232, 0.16);
+    -fx-padding: 3 12;
+    -fx-background-radius: 14;
+}
+
+.separador-menu {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+}
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F6EEFC;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 16;
+    -fx-graphic-text-gap: 12;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: rgba(30, 227, 207, 0.22);
+    -fx-text-fill: #FFFFFF;
+}
+
+.titulo-seccion {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #510682;
+}
+
+.subtitulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7209B7;
+}
+
+.numero-grande {
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7209B7;
+}
+
+.label-normal {
+    -fx-font-size: 14px;
+    -fx-text-fill: #5C546B;
+}
+
+.info-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: #E8D9F5;
+    -fx-border-width: 1 1 1 5;
+    -fx-border-left-color: #7209B7;
+    -fx-padding: 20;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(gaussian, rgba(114, 9, 183, 0.08), 14, 0.15, 0, 4);
+}
+
+.info-card:hover {
+    -fx-border-left-color: #1EE3CF;
+    -fx-background-color: #FCF9FF;
+}
+
+.boton-primario {
+    -fx-background-color: #7209B7;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-padding: 12 24;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.boton-primario:hover {
+    -fx-background-color: #560BAD;
+}
+
+.boton-secundario {
+    -fx-background-color: #F2E6FC;
+    -fx-text-fill: #7209B7;
+    -fx-background-radius: 12;
+    -fx-padding: 11 22;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #E5CEF8;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2CEF2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10 14;
+}
+
+.text-field:focused {
+    -fx-border-color: #7209B7;
+    -fx-border-width: 2;
+}
+
+.tab {
+    -fx-background-color: #F2E6FC;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 10 20;
+}
+.tab .tab-label { -fx-text-fill: #7209B7; -fx-font-weight: bold; }
+.tab:selected { -fx-background-color: #7209B7; }
+.tab:selected .tab-label { -fx-text-fill: #FFFFFF; }
+
+.patient-display {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #E8D9F5;
+    -fx-padding: 16 20;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(gaussian, rgba(114, 9, 183, 0.07), 10, 0.14, 0, 2);
+}
+.patient-display:hover { -fx-border-color: #7209B7; }
+.patient-name { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #510682; }
+.patient-email { -fx-font-size: 13px; -fx-text-fill: #756B87; }
+
+.accept-request-btn { -fx-background-color: #E3FBF8; -fx-text-fill: #0B6E64; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 8 14; }
+.remove-patient-btn { -fx-background-color: #FFF0F3; -fx-text-fill: #D90429; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 8 14; }
+.comment-btn { -fx-background-color: #F2E6FC; -fx-text-fill: #7209B7; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 8 14; }
+
+.metric-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-padding: 18;
+    -fx-spacing: 12;
+    -fx-border-width: 1 1 1 6;
+    -fx-effect: dropshadow(gaussian, rgba(114, 9, 183, 0.08), 12, 0.15, 0, 3);
+}
+
+.metric-card-heart-rate { -fx-border-color: #F4A3B4; -fx-border-left-color: #E63946; -fx-background-color: #FFF5F7; }
+.metric-card-pressure   { -fx-border-color: #B8A5E3; -fx-border-left-color: #3A0CA3; -fx-background-color: #F3F0FC; }
+.metric-card-glucose    { -fx-border-color: #CBA6EB; -fx-border-left-color: #7209B7; -fx-background-color: #F7F0FC; }
+.metric-card-weight     { -fx-border-color: #7CE8DC; -fx-border-left-color: #1EE3CF; -fx-background-color: #EFFDFB; }
+.metric-card-oxygen     { -fx-border-color: #92F2E8; -fx-border-left-color: #0D9488; -fx-background-color: #F0FCFA; }
+
+.metric-title { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #240869; }
+.metric-field-title { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4A475C; }
+.metric-field-value { -fx-font-size: 14px; -fx-text-fill: #2B2938; }
+.metric-content { -fx-background-color: rgba(255, 255, 255, 0.65); -fx-background-radius: 12; }
+
+.chart {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(114, 9, 183, 0.08), 12, 0.15, 0, 3);
+}
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines { -fx-stroke: rgba(114, 9, 183, 0.08); }
+.axis { -fx-tick-label-fill: #4A475C; -fx-font-size: 13px; }
+.axis-label { -fx-text-fill: #510682; -fx-font-size: 14px; -fx-font-weight: bold; }
+.chart-series-line { -fx-stroke-width: 3px; }
+
+.heart-rate-chart { -fx-border-color: #E63946; -fx-border-width: 0 0 0 6; -fx-border-radius: 18; }
+.heart-rate-chart .default-color0.chart-series-line { -fx-stroke: #E63946; }
+.heart-rate-chart .chart-plot-background { -fx-background-color: #FFF5F7; }
+
+.pressure-chart { -fx-border-color: #3A0CA3; -fx-border-width: 0 0 0 6; -fx-border-radius: 18; }
+.pressure-chart .default-color0.chart-series-line { -fx-stroke: #3A0CA3; }
+.pressure-chart .default-color1.chart-series-line { -fx-stroke: #1EE3CF; }
+.pressure-chart .chart-plot-background { -fx-background-color: #F3F0FC; }
+
+.glucose-chart { -fx-border-color: #7209B7; -fx-border-width: 0 0 0 6; -fx-border-radius: 18; }
+.glucose-chart .default-color0.chart-series-line { -fx-stroke: #7209B7; }
+.glucose-chart .chart-plot-background { -fx-background-color: #F7F0FC; }
+
+.weight-chart { -fx-border-color: #1EE3CF; -fx-border-width: 0 0 0 6; -fx-border-radius: 18; }
+.weight-chart .default-color0.chart-series-line { -fx-stroke: #0D9488; }
+.weight-chart .chart-plot-background { -fx-background-color: #EFFDFB; }
+
+.oxygen-chart { -fx-border-color: #560BAD; -fx-border-width: 0 0 0 6; -fx-border-radius: 18; }
+.oxygen-chart .default-color0.chart-series-line { -fx-stroke: #560BAD; }
+.oxygen-chart .chart-plot-background { -fx-background-color: #F4F1FC; }

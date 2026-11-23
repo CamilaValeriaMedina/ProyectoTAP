@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="com.example.consultasmedicas.DoctorController"
+          stylesheets="@css/doctor.css">
+
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
+
+    <columnConstraints>
+        <ColumnConstraints percentWidth="23"/>
+        <ColumnConstraints percentWidth="77"/>
+    </columnConstraints>
+
+    <VBox alignment="TOP_CENTER" spacing="16" styleClass="menu-lateral" GridPane.columnIndex="0" maxHeight="Infinity">
+        <padding>
+            <Insets top="25" right="15" bottom="20" left="15"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="8">
+            <FontIcon iconLiteral="fas-user-md" iconSize="54" styleClass="icon-perfil"/>
+            <Label fx:id="doctorNameLabel" text="Dr. Nombre" styleClass="nombre-doctor"/>
+            <Label fx:id="doctorSpecializationLabel" text="Especialidad" styleClass="especialidad"/>
+        </VBox>
+
+        <Separator styleClass="separador-menu"/>
+
+        <VBox spacing="6" fillWidth="true" VBox.vgrow="ALWAYS">
+            <Button onAction="#showDashboard" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-stethoscope" styleClass="icono-menu"/></graphic>
+                <text>Resumen Clínico</text>
+            </Button>
+
+            <Button onAction="#showPendingRequests" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-user-plus" styleClass="icono-menu"/></graphic>
+                <text>Solicitudes Pendientes</text>
+            </Button>
+
+            <Button onAction="#showPatientsList" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-users" styleClass="icono-menu"/></graphic>
+                <text>Mis Pacientes</text>
+            </Button>
+
+            <Button onAction="#showCommentsSection" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-comment-medical" styleClass="icono-menu"/></graphic>
+                <text>Observaciones Médicas</text>
+            </Button>
+
+            <Button onAction="#showPatientMetrics" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-heartbeat" styleClass="icono-menu"/></graphic>
+                <text>Signos Vitales</text>
+            </Button>
+
+            <Button onAction="#showPatientCharts" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-chart-line" styleClass="icono-menu"/></graphic>
+                <text>Evolución Clínica</text>
+            </Button>
+
+            <Button onAction="#showPrescriptions" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-prescription-bottle-alt" styleClass="icono-menu"/></graphic>
+                <text>Recetas Médicas</text>
+            </Button>
+        </VBox>
+
+        <Separator styleClass="separador-menu"/>
+
+        <Button onAction="#logout" styleClass="menu-button-logout" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-sign-out-alt" iconColor="#FFCCD5"/></graphic>
+            <text>Cerrar Sesión</text>
+        </Button>
+    </VBox>
+
+    <ScrollPane fx:id="mainScrollPane" fitToWidth="true" styleClass="area-principal" GridPane.columnIndex="1" maxHeight="Infinity">
+        <padding>
+            <Insets top="28" right="32" bottom="28" left="32"/>
+        </padding>
+
+        <StackPane fx:id="mainContent" maxHeight="Infinity" styleClass="area-principal">
+
+            <VBox fx:id="dashboardSection" spacing="22" visible="true" maxHeight="Infinity">
+                <VBox spacing="4">
+                    <Label text="Resumen Clínico" styleClass="titulo-seccion"/>
+                    <Label text="Monitoreo prioritario de signos vitales fuera de rango y pacientes asignados." styleClass="texto-ayuda"/>
+                </VBox>
+
+                <HBox spacing="20">
+                    <VBox styleClass="tarjeta-resumen" HBox.hgrow="ALWAYS">
+                        <FontIcon iconLiteral="fas-user-check" iconSize="36" styleClass="icon-tarjeta"/>
+                        <Label text="Total Pacientes" styleClass="label-tarjeta"/>
+                        <Label fx:id="totalPatientsLabel" text="0" styleClass="numero-tarjeta"/>
+                    </VBox>
+                    <VBox styleClass="tarjeta-resumen" HBox.hgrow="ALWAYS">
+                        <FontIcon iconLiteral="fas-exclamation-triangle" iconSize="36" styleClass="icon-tarjeta-alerta"/>
+                        <Label text="Alertas Activas" styleClass="label-tarjeta"/>
+                        <Label fx:id="activeAlertsLabel" text="0" styleClass="numero-tarjeta-alerta"/>
+                    </VBox>
+                    <VBox styleClass="tarjeta-resumen" HBox.hgrow="ALWAYS">
+                        <FontIcon iconLiteral="fas-notes-medical" iconSize="36" styleClass="icon-tarjeta"/>
+                        <Label text="Estado del Consultorio" styleClass="label-tarjeta"/>
+                        <Label text="En línea" styleClass="subtitulo"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="grafico-card">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="fas-bell" iconSize="18" iconColor="#E63946"/>
+                        <Label text="Pacientes con Alertas Clínicas" styleClass="subtitulo"/>
+                    </HBox>
+                    <VBox fx:id="alertsContainer" spacing="14"/>
+                </VBox>
+            </VBox>
+
+            <VBox fx:id="patientsListSection" spacing="18" visible="false">
+                <Label text="Mis Pacientes" styleClass="titulo-seccion"/>
+
+                <HBox maxWidth="Infinity" alignment="CENTER" spacing="12">
+                    <TextField fx:id="searchPatientField" promptText="Buscar paciente por nombre..."
+                               styleClass="campo-busqueda" HBox.hgrow="ALWAYS" onAction="#filterPatientsList"/>
+                    <Button fx:id="filterPatientsListBtn" text=" Buscar" styleClass="boton-primario" onAction="#filterPatientsList">
+                        <graphic><FontIcon iconLiteral="fas-search" styleClass="icono-menu"/></graphic>
+                    </Button>
+                    <Button fx:id="removePatientsFilterBtn" text=" Limpiar" styleClass="boton-secundario" onAction="#removePatientsFilters">
+                        <graphic><FontIcon iconLiteral="fas-trash-alt" iconColor="#560BAD"/></graphic>
+                    </Button>
+                </HBox>
+
+                <VBox fx:id="patientsListContainer" spacing="12"/>
+            </VBox>
+
+            <VBox fx:id="commentsSection" spacing="20" visible="false">
+                <Label text="Observaciones Médicas Enviadas" styleClass="titulo-seccion"/>
+
+                <HBox maxWidth="Infinity" alignment="CENTER_LEFT" spacing="16" styleClass="grafico-card">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Filtrar por paciente visualizado" styleClass="subtitulo"/>
+                        <Label fx:id="currentPatientCommentLabel" styleClass="texto-ayuda" maxWidth="-Infinity"/>
+                    </VBox>
+                    <Button fx:id="filterCommentsBtn" text=" Filtrar" styleClass="boton-primario" onAction="#filterComments">
+                        <graphic><FontIcon iconLiteral="fas-search" styleClass="icono-menu"/></graphic>
+                    </Button>
+                    <Button fx:id="removeCommentsFilterBtn" text=" Todos" styleClass="boton-secundario" onAction="#removeCommentsFilter">
+                        <graphic><FontIcon iconLiteral="fas-trash-alt" iconColor="#560BAD"/></graphic>
+                    </Button>
+                </HBox>
+
+                <VBox fx:id="doctorCommentsContainer" spacing="12"/>
+            </VBox>
+
+            <VBox fx:id="pendingRequestsSection" spacing="15" visible="false">
+                <Label text="Solicitudes de Seguimiento Médico" styleClass="titulo-seccion"/>
+                <Label text="Pacientes que solicitan vincular su expediente clínico a tu consulta." styleClass="texto-ayuda" wrapText="true"/>
+                <VBox fx:id="requestsContainer" spacing="12"/>
+            </VBox>
+
+            <VBox fx:id="patientMetricsSection" spacing="20" visible="false">
+                <Label text="Signos Vitales del Paciente" styleClass="titulo-seccion"/>
+
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="grafico-card">
+                    <FontIcon iconLiteral="fas-user-injured" iconSize="18" iconColor="#560BAD"/>
+                    <Label text="Paciente seleccionado:" styleClass="patient-name"/>
+                    <Label fx:id="currentPatientMetricLabel" styleClass="patient-email" maxWidth="-Infinity"/>
+                </HBox>
+
+                <TabPane tabClosingPolicy="UNAVAILABLE" fx:id="metricsTab">
+                    <Tab text="Presión Arterial">
+                        <VBox fx:id="bloodPressureMetricContainer" spacing="15" alignment="CENTER"/>
+                    </Tab>
+                    <Tab text="Glucosa">
+                        <VBox fx:id="glucoseMetricContainer" spacing="15" alignment="CENTER"/>
+                    </Tab>
+                    <Tab text="Frecuencia Cardíaca">
+                        <VBox fx:id="heartRateMetricContainer" spacing="15" alignment="CENTER"/>
+                    </Tab>
+                    <Tab text="Peso / IMC">
+                        <VBox fx:id="weightMetricContainer" spacing="15" alignment="CENTER"/>
+                    </Tab>
+                    <Tab text="Oxígeno (SpO2)">
+                        <VBox fx:id="oxygenMetricContainer" spacing="15" alignment="CENTER"/>
+                    </Tab>
+                </TabPane>
+            </VBox>
+
+            <VBox fx:id="patientChartsSection" spacing="20" visible="false">
+                <Label text="Gráficos de Evolución Clínica" styleClass="titulo-seccion"/>
+
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="grafico-card">
+                    <FontIcon iconLiteral="fas-chart-area" iconSize="18" iconColor="#560BAD"/>
+                    <Label text="Paciente seleccionado:" styleClass="patient-name"/>
+                    <Label fx:id="currentPatientChartLabel" styleClass="patient-email" maxWidth="-Infinity"/>
+                </HBox>
+
+                <TabPane tabClosingPolicy="UNAVAILABLE" fx:id="chartsTab">
+                    <Tab text="Presión Arterial">
+                        <ScrollPane fitToWidth="true"><VBox fx:id="bloodPressureChartContainer" alignment="CENTER"/></ScrollPane>
+                    </Tab>
+                    <Tab text="Glucosa">
+                        <ScrollPane fitToWidth="true"><VBox fx:id="glucoseChartContainer" alignment="CENTER"/></ScrollPane>
+                    </Tab>
+                    <Tab text="Frecuencia Cardíaca">
+                        <ScrollPane fitToWidth="true"><VBox fx:id="heartRateChartContainer" alignment="CENTER"/></ScrollPane>
+                    </Tab>
+                    <Tab text="Peso / IMC">
+                        <ScrollPane fitToWidth="true"><VBox fx:id="weightChartContainer" alignment="CENTER"/></ScrollPane>
+                    </Tab>
+                    <Tab text="Oxígeno (SpO2)">
+                        <ScrollPane fitToWidth="true"><VBox fx:id="oxygenChartContainer" alignment="CENTER"/></ScrollPane>
+                    </Tab>
+                </TabPane>
+            </VBox>
+
+            <VBox fx:id="prescriptionSection" spacing="20" visible="false">
+                <Label text="Prescripción y Recetas Médicas" styleClass="titulo-seccion"/>
+
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="grafico-card">
+                    <FontIcon iconLiteral="fas-file-prescription" iconSize="18" iconColor="#560BAD"/>
+                    <Label text="Paciente seleccionado:" styleClass="patient-name"/>
+                    <Label fx:id="currentPatientPrescriptionLabel" styleClass="patient-email" maxWidth="-Infinity"/>
+                </HBox>
+
+                <HBox alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="14" fillWidth="true" styleClass="prescription-form">
+                        <Label text="Emitir Nueva Receta Médica" styleClass="subtitulo"/>
+
+                        <GridPane hgap="14" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="28"/>
+                                <ColumnConstraints percentWidth="72"/>
+                            </columnConstraints>
+
+                            <Label text="Medicamento / Dosis" styleClass="patient-name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="prescriptionNameField" promptText="Ej. Losartán 50 mg" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Frecuencia / Duración" styleClass="patient-name" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="prescriptionFrequencyField" promptText="Ej. 1 tableta cada 12 horas por 30 días" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Indicaciones clínicas" styleClass="patient-name" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextArea fx:id="prescriptionInstructionsArea" promptText="Tomar después de los alimentos, evitar..." prefRowCount="4" wrapText="true"
+                                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <Button text=" Emitir y Guardar Receta" fx:id="savePrescriptionBtn" onAction="#savePrescription" styleClass="boton-primario">
+                            <graphic><FontIcon iconLiteral="fas-save" styleClass="icono-menu"/></graphic>
+                        </Button>
+                    </VBox>
+                </HBox>
+
+                <Label text="Historial de Recetas del Paciente" styleClass="subtitulo"/>
+                <VBox fx:id="prescriptionsContainer" spacing="14"/>
+            </VBox>
+
+        </StackPane>
+    </ScrollPane>
+</GridPane>

@@ -1,0 +1,238 @@
+.root {
+    -fx-font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+    -fx-background-color: #F4F5FA;
+}
+
+.menu-lateral {
+    -fx-background-color: linear-gradient(to bottom, #3A0CA3, #2A077A);
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-width: 0 1 0 0;
+}
+
+.icon-perfil {
+    -fx-icon-color: #1EE3CF;
+}
+
+.icono-menu {
+    -fx-icon-color: #92F2E8;
+    -fx-icon-size: 16px;
+}
+
+.nombre-admin {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.rol-badge {
+    -fx-background-color: rgba(30, 227, 207, 0.18);
+    -fx-text-fill: #92F2E8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 12;
+    -fx-background-radius: 20;
+}
+
+.separador-menu {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #EAE8F8;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 16;
+    -fx-graphic-text-gap: 12;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: rgba(30, 227, 207, 0.18);
+    -fx-text-fill: #FFFFFF;
+}
+
+.area-principal,
+.area-principal > .viewport {
+    -fx-background-color: #F4F5FA;
+}
+
+.titulo-seccion {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #240869;
+}
+
+.subtitulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3A0CA3;
+}
+
+.texto-ayuda {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6C7086;
+}
+
+.tarjeta-resumen {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18;
+    -fx-padding: 22;
+    -fx-alignment: CENTER;
+    -fx-spacing: 8;
+    -fx-min-width: 200;
+    -fx-border-color: #E2E4F3;
+    -fx-border-width: 1 1 1 5;
+    -fx-border-left-color: #3A0CA3;
+    -fx-border-radius: 18;
+    -fx-effect: dropshadow(gaussian, rgba(58, 12, 163, 0.08), 14, 0.15, 0, 4);
+}
+
+.tarjeta-resumen:hover {
+    -fx-border-left-color: #1EE3CF;
+    -fx-effect: dropshadow(gaussian, rgba(58, 12, 163, 0.14), 18, 0.2, 0, 6);
+}
+
+.numero-grande {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3A0CA3;
+}
+
+.icono-panel {
+    -fx-icon-color: #3A0CA3;
+}
+
+.boton-primario {
+    -fx-background-color: #3A0CA3;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-padding: 11 20;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.boton-primario:hover {
+    -fx-background-color: #560BAD;
+}
+
+.boton-aprobar {
+    -fx-background-color: #1EE3CF;
+    -fx-text-fill: #180652;
+    -fx-background-radius: 12;
+    -fx-padding: 8 16;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.boton-aprobar:hover {
+    -fx-background-color: #92F2E8;
+}
+
+.text-field {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D8DCF0;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 10 16;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused {
+    -fx-border-color: #3A0CA3;
+    -fx-border-width: 2;
+}
+
+.patient-display,
+.doctor-card,
+.patient-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #E2E4F3;
+    -fx-border-width: 1;
+    -fx-padding: 16 20;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(gaussian, rgba(58, 12, 163, 0.06), 10, 0.12, 0, 3);
+}
+
+.patient-display:hover {
+    -fx-background-color: #F9F9FE;
+    -fx-border-color: #3A0CA3;
+}
+
+.patient-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #240869;
+}
+
+.patient-email {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6C7086;
+}
+
+.remove-patient-btn {
+    -fx-background-color: #FFF0F3;
+    -fx-text-fill: #D90429;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-color: #FFCCD5;
+    -fx-border-radius: 10;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.remove-patient-btn:hover {
+    -fx-background-color: #FFE0E6;
+}
+
+.remove-patient-icon {
+    -fx-icon-color: #D90429;
+    -fx-icon-size: 14px;
+}
+
+.accept-request-btn {
+    -fx-background-color: #E3FBF8;
+    -fx-text-fill: #0B6E64;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-color: #92F2E8;
+    -fx-border-radius: 10;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.accept-request-btn:hover {
+    -fx-background-color: #92F2E8;
+}
+
+.accept-request-icon {
+    -fx-icon-color: #0B6E64;
+    -fx-icon-size: 14px;
+}
+
+.comment-btn {
+    -fx-background-color: #EFEBFD;
+    -fx-text-fill: #3A0CA3;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-color: #D3C7FA;
+    -fx-border-radius: 10;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.comment-btn:hover {
+    -fx-background-color: #E0D6FB;
+}
+
+.comment-btn-icon {
+    -fx-icon-color: #3A0CA3;
+    -fx-icon-size: 14px;
+}

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="com.example.consultasmedicas.AdminController"
+          stylesheets="@css/admin.css" maxHeight="Infinity">
+
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
+    <columnConstraints>
+        <ColumnConstraints percentWidth="23"/>
+        <ColumnConstraints percentWidth="77"/>
+    </columnConstraints>
+
+    <VBox alignment="TOP_CENTER" spacing="18" styleClass="menu-lateral" GridPane.columnIndex="0">
+        <padding>
+            <Insets top="28" right="16" bottom="24" left="16"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="8">
+            <FontIcon iconLiteral="fas-user-shield" iconSize="56" styleClass="icon-perfil"/>
+            <Label fx:id="adminNameLabel" text="Administrador" styleClass="nombre-admin"/>
+            <Label text="GESTIÓN CENTRAL" styleClass="rol-badge"/>
+        </VBox>
+
+        <Separator styleClass="separador-menu"/>
+
+        <VBox spacing="8" VBox.vgrow="ALWAYS">
+            <Button onAction="#showDashboard" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-tachometer-alt" styleClass="icono-menu"/></graphic>
+                <text>Panel General</text>
+            </Button>
+
+            <Button onAction="#showAllDoctors" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-user-md" styleClass="icono-menu"/></graphic>
+                <text>Directorio de Doctores</text>
+            </Button>
+
+            <Button onAction="#showAllPatients" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-users" styleClass="icono-menu"/></graphic>
+                <text>Directorio de Pacientes</text>
+            </Button>
+        </VBox>
+
+        <Separator styleClass="separador-menu"/>
+
+        <Button onAction="#logout" styleClass="menu-button" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-sign-out-alt" styleClass="icono-menu"/></graphic>
+            <text>Cerrar Sesión</text>
+        </Button>
+    </VBox>
+
+    <ScrollPane fitToWidth="true" styleClass="area-principal" GridPane.columnIndex="1">
+        <padding>
+            <Insets top="28" right="32" bottom="28" left="32"/>
+        </padding>
+        <StackPane fx:id="mainContent">
+
+            <VBox fx:id="dashboardSection" spacing="24">
+                <VBox spacing="4">
+                    <Label text="Panel de Administración" styleClass="titulo-seccion"/>
+                    <Label text="Supervisión de cuentas médicas, pacientes activos y validaciones pendientes." styleClass="texto-ayuda"/>
+                </VBox>
+
+                <HBox spacing="20">
+                    <VBox styleClass="tarjeta-resumen" HBox.hgrow="ALWAYS">
+                        <FontIcon iconLiteral="fas-user-md" iconSize="36" styleClass="icono-panel"/>
+                        <Label text="Doctores Activos" styleClass="texto-ayuda"/>
+                        <Label fx:id="totalDoctorsLabel" text="0" styleClass="numero-grande"/>
+                    </VBox>
+                    <VBox styleClass="tarjeta-resumen" HBox.hgrow="ALWAYS">
+                        <FontIcon iconLiteral="fas-users" iconSize="36" styleClass="icono-panel"/>
+                        <Label text="Pacientes Registrados" styleClass="texto-ayuda"/>
+                        <Label fx:id="totalPatientsLabel" text="0" styleClass="numero-grande"/>
+                    </VBox>
+                    <VBox styleClass="tarjeta-resumen" HBox.hgrow="ALWAYS">
+                        <FontIcon iconLiteral="fas-user-clock" iconSize="36" styleClass="icono-panel"/>
+                        <Label text="Solicitudes Pendientes" styleClass="texto-ayuda"/>
+                        <Label fx:id="pendingDoctorsLabel" text="0" styleClass="numero-grande"/>
+                    </VBox>
+                </HBox>
+
+                <VBox fx:id="pendingDoctorsSection" spacing="14">
+                    <Label text="Validación de Nuevos Médicos" styleClass="subtitulo"/>
+                    <VBox fx:id="pendingDoctorsContainer" spacing="12"/>
+                </VBox>
+            </VBox>
+
+            <VBox fx:id="allDoctorsSection" spacing="20" visible="false">
+                <VBox spacing="4">
+                    <Label text="Directorio de Doctores" styleClass="titulo-seccion"/>
+                    <Label text="Busque por nombre o especialidad médica." styleClass="texto-ayuda"/>
+                </VBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchDoctorField" promptText="Buscar doctor por nombre o especialidad..." onAction="#filterDoctors" HBox.hgrow="ALWAYS"/>
+                    <Button onAction="#filterDoctors" text=" Buscar" styleClass="boton-primario">
+                        <graphic><FontIcon iconLiteral="fas-search" styleClass="icono-menu"/></graphic>
+                    </Button>
+                    <Button onAction="#clearDoctorFilters" text=" Limpiar" styleClass="boton-primario">
+                        <graphic><FontIcon iconLiteral="fas-eraser" styleClass="icono-menu"/></graphic>
+                    </Button>
+                </HBox>
+
+                <VBox fx:id="allDoctorsContainer" spacing="10"/>
+            </VBox>
+
+            <VBox fx:id="allPatientsSection" spacing="20" visible="false">
+                <VBox spacing="4">
+                    <Label text="Directorio de Pacientes" styleClass="titulo-seccion"/>
+                    <Label text="Gestión general de usuarios registrados en el sistema." styleClass="texto-ayuda"/>
+                </VBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchPatientField" promptText="Buscar paciente por nombre o correo..." onAction="#filterPatients" HBox.hgrow="ALWAYS"/>
+                    <Button onAction="#filterPatients" text=" Buscar" styleClass="boton-primario">
+                        <graphic><FontIcon iconLiteral="fas-search" styleClass="icono-menu"/></graphic>
+                    </Button>
+                    <Button onAction="#clearPatientFilters" text=" Limpiar" styleClass="boton-primario">
+                        <graphic><FontIcon iconLiteral="fas-eraser" styleClass="icono-menu"/></graphic>
+                    </Button>
+                </HBox>
+
+                <VBox fx:id="patientsContainer" spacing="10"/>
+            </VBox>
+
+        </StackPane>
+    </ScrollPane>
+</GridPane>

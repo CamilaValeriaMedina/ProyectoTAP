@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.geometry.Insets?>
+
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="com.example.consultasmedicas.FamilyController"
+          stylesheets="@css/family.css" maxHeight="Infinity">
+
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
+    <columnConstraints>
+        <ColumnConstraints percentWidth="23"/>
+        <ColumnConstraints percentWidth="77"/>
+    </columnConstraints>
+
+    <VBox alignment="TOP_CENTER" spacing="18" styleClass="menu-lateral" GridPane.columnIndex="0">
+        <padding>
+            <Insets top="28" right="16" bottom="24" left="16"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="8">
+            <FontIcon iconLiteral="fas-users" iconSize="54" styleClass="icon-perfil"/>
+            <Label fx:id="familyNameLabel" text="Familiar" styleClass="nombre-familiar"/>
+            <Label text="CUIDADOR / TUTOR" styleClass="rol-usuario"/>
+        </VBox>
+
+        <Separator styleClass="separador-menu"/>
+
+        <VBox spacing="8" VBox.vgrow="ALWAYS">
+            <Button onAction="#showDashboard" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-home" styleClass="icono-menu"/></graphic>
+                <text>Panel Principal</text>
+            </Button>
+            <Button onAction="#showPatientsList" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-address-book" styleClass="icono-menu"/></graphic>
+                <text>Mis Familiares</text>
+            </Button>
+            <Button onAction="#showMetrics" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-heartbeat" styleClass="icono-menu"/></graphic>
+                <text>Signos Vitales</text>
+            </Button>
+            <Button onAction="#showCharts" styleClass="menu-button" maxWidth="Infinity">
+                <graphic><FontIcon iconLiteral="fas-chart-line" styleClass="icono-menu"/></graphic>
+                <text>Gráficos de Evolución</text>
+            </Button>
+        </VBox>
+
+        <Separator styleClass="separador-menu"/>
+
+        <Button onAction="#logout" styleClass="menu-button" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-sign-out-alt" styleClass="icono-menu"/></graphic>
+            <text>Cerrar Sesión</text>
+        </Button>
+    </VBox>
+
+    <ScrollPane fx:id="mainScrollPane" fitToWidth="true" styleClass="area-principal" GridPane.columnIndex="1">
+        <padding>
+            <Insets top="28" right="32" bottom="28" left="32"/>
+        </padding>
+        <StackPane fx:id="mainContent" styleClass="area-principal">
+
+            <VBox fx:id="dashboardSection" spacing="22">
+                <VBox spacing="4">
+                    <Label text="Panel de Cuidado Familiar" styleClass="titulo-seccion"/>
+                    <Label text="Vincula las cuentas de tus familiares para monitorear sus signos vitales y recibir alertas tempranas."
+                           styleClass="label-normal"/>
+                </VBox>
+
+                <HBox spacing="20" alignment="STRETCH">
+                    <VBox styleClass="info-card" spacing="14" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <FontIcon iconLiteral="fas-user-plus" iconSize="20" iconColor="#7209B7"/>
+                            <Label text="Vincular Nuevo Paciente" styleClass="subtitulo"/>
+                        </HBox>
+                        <GridPane hgap="14" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="35"/>
+                                <ColumnConstraints percentWidth="65"/>
+                            </columnConstraints>
+                            <Label text="Email del paciente:" styleClass="label-normal" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="patientEmailField" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="paciente@correo.com"/>
+
+                            <Label text="Contraseña:" styleClass="label-normal" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <PasswordField fx:id="patientPasswordField" GridPane.rowIndex="1" GridPane.columnIndex="1" promptText="••••••••"/>
+                        </GridPane>
+                        <HBox alignment="CENTER_RIGHT">
+                            <Button onAction="#addPatient" styleClass="boton-primario" text=" Vincular Paciente">
+                                <graphic><FontIcon iconLiteral="fas-save" styleClass="icono-menu"/></graphic>
+                            </Button>
+                        </HBox>
+                    </VBox>
+
+                    <VBox styleClass="info-card" alignment="CENTER" spacing="10" minWidth="240">
+                        <FontIcon iconLiteral="fas-hand-holding-heart" iconSize="40" iconColor="#7209B7"/>
+                        <Label text="Familiares a tu cargo" styleClass="subtitulo"/>
+                        <Label fx:id="patientCountLabel" text="0" styleClass="numero-grande"/>
+                        <Label text="Cuentas vinculadas activas" styleClass="label-normal"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="info-card" spacing="12">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="fas-bell" iconSize="20" iconColor="#E63946"/>
+                        <Label text="Últimas Alertas Médicas" styleClass="subtitulo"/>
+                    </HBox>
+                    <Label fx:id="lastAlertLabel" text="Sin alertas recientes" styleClass="label-normal" wrapText="true"/>
+                    <VBox fx:id="alertsContainer" spacing="10"/>
+                </VBox>
+            </VBox>
+
+            <VBox fx:id="patientsListSection" spacing="20" visible="false">
+                <VBox spacing="4">
+                    <Label text="Mis Familiares" styleClass="titulo-seccion"/>
+                    <Label text="Consulta o filtra los pacientes vinculados a tu perfil de cuidador." styleClass="label-normal"/>
+                </VBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchPatientField" promptText="Buscar familiar por nombre o email..." onAction="#filterPatients" HBox.hgrow="ALWAYS"/>
+                    <Button onAction="#filterPatients" text=" Buscar" styleClass="boton-primario">
+                        <graphic><FontIcon iconLiteral="fas-search" styleClass="icono-menu"/></graphic>
+                    </Button>
+                    <Button onAction="#clearFilter" text=" Limpiar" styleClass="boton-secundario">
+                        <graphic><FontIcon iconLiteral="fas-eraser" iconColor="#7209B7"/></graphic>
+                    </Button>
+                </HBox>
+                <VBox fx:id="patientsContainer" spacing="12"/>
+            </VBox>
+
+            <VBox fx:id="metricsSection" spacing="20" visible="false">
+                <Label text="Signos Vitales del Familiar" styleClass="titulo-seccion"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT" styleClass="info-card">
+                    <FontIcon iconLiteral="fas-user-check" iconSize="18" iconColor="#7209B7"/>
+                    <Label text="Seleccionar familiar:" styleClass="label-normal"/>
+                    <ComboBox fx:id="patientSelector" promptText="Elige un familiar..." onAction="#onPatientSelected" prefWidth="260"/>
+                </HBox>
+
+                <TabPane tabClosingPolicy="UNAVAILABLE" fx:id="metricsTabPane">
+                    <Tab text="Presión Arterial">
+                        <VBox fx:id="pressureMetricsContainer" spacing="12">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Glucosa">
+                        <VBox fx:id="glucoseMetricsContainer" spacing="12">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Frecuencia Cardíaca">
+                        <VBox fx:id="heartRateMetricsContainer" spacing="12">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Peso / IMC">
+                        <VBox fx:id="weightMetricsContainer" spacing="12">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Oxígeno (SpO2)">
+                        <VBox fx:id="oxygenMetricsContainer" spacing="12">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </VBox>
+
+            <VBox fx:id="chartsSection" spacing="20" visible="false">
+                <Label text="Gráficos de Evolución" styleClass="titulo-seccion"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT" styleClass="info-card">
+                    <FontIcon iconLiteral="fas-chart-area" iconSize="18" iconColor="#7209B7"/>
+                    <Label text="Seleccionar familiar:" styleClass="label-normal"/>
+                    <ComboBox fx:id="patientChartSelector" promptText="Elige un familiar..." onAction="#onPatientChartSelected" prefWidth="260"/>
+                </HBox>
+
+                <TabPane tabClosingPolicy="UNAVAILABLE" fx:id="chartsTabPane">
+                    <Tab text="Presión Arterial">
+                        <VBox fx:id="pressureChartContainer" alignment="CENTER">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Glucosa">
+                        <VBox fx:id="glucoseChartContainer" alignment="CENTER">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Frecuencia Cardíaca">
+                        <VBox fx:id="heartRateChartContainer" alignment="CENTER">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Peso / IMC">
+                        <VBox fx:id="weightChartContainer" alignment="CENTER">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Oxígeno (SpO2)">
+                        <VBox fx:id="oxygenChartContainer" alignment="CENTER">
+                            <padding><Insets top="15" bottom="15" left="10" right="10"/></padding>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </VBox>
+
+        </StackPane>
+    </ScrollPane>
+</GridPane>

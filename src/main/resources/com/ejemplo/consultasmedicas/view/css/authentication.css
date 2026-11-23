@@ -1,0 +1,133 @@
+.root {
+    -fx-font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+    -fx-background-color: #F4F5FA;
+}
+
+.auth-main-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 28;
+    -fx-effect: dropshadow(gaussian, rgba(58, 12, 163, 0.16), 30, 0.15, 0, 10);
+}
+
+.auth-section1 {
+    -fx-background-color: linear-gradient(to bottom right, #3A0CA3, #560BAD, #1EE3CF);
+    -fx-padding: 40 32;
+    -fx-background-radius: 28 0 0 28;
+}
+
+.auth-section1 VBox {
+    -fx-padding: 8;
+}
+
+.auth-section2 {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 0 28 28 0;
+    -fx-padding: 40;
+}
+
+.label {
+    -fx-text-fill: #2B2D42;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10 4 0;
+}
+
+.text-title {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3A0CA3;
+    -fx-padding: 15 0 5 0;
+}
+
+.text-subtitle1 {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3A0CA3;
+}
+
+.auth-section1 .text-subtitle1 {
+    -fx-text-fill: #FFFFFF;
+}
+
+.text-subtitle2 {
+    -fx-font-size: 15px;
+    -fx-line-spacing: 4px;
+    -fx-text-fill: #92F2E8;
+    -fx-wrap-text: true;
+    -fx-max-width: 290px;
+}
+
+.text_subtitle3 {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.text-field,
+.password-field {
+    -fx-background-color: #F8F9FC;
+    -fx-border-color: #DDE1EE;
+    -fx-border-width: 1.5;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 11 16;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1E1E2F;
+    -fx-pref-width: 280;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #3A0CA3;
+    -fx-effect: dropshadow(gaussian, rgba(58, 12, 163, 0.22), 10, 0.2, 0, 0);
+}
+
+.button {
+    -fx-background-color: #3A0CA3;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 28;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(58, 12, 163, 0.25), 8, 0.2, 0, 3);
+}
+
+.button:hover {
+    -fx-background-color: #560BAD;
+}
+
+.button:pressed {
+    -fx-background-color: #290778;
+}
+
+.section-button {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-border-color: rgba(146, 242, 232, 0.55);
+    -fx-border-width: 1.5;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 265;
+    -fx-padding: 13 20;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-cursor: hand;
+}
+
+.section-button:hover {
+    -fx-background-color: #1EE3CF;
+    -fx-border-color: #1EE3CF;
+    -fx-text-fill: #1B065E;
+}
+
+.button-icon {
+    -fx-icon-color: #FFFFFF;
+    -fx-icon-size: 16px;
+}
+
+.grid-pane {
+    -fx-hgap: 16;
+    -fx-vgap: 16;
+}
