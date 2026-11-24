@@ -7,7 +7,7 @@
 
 <GridPane xmlns="http://javafx.com/javafx"
           xmlns:fx="http://javafx.com/fxml"
-          fx:controller="com.example.consultasmedicas.FamilyController"
+          fx:controller="controller.FamilyController"
           stylesheets="@css/family.css" maxHeight="Infinity">
 
     <rowConstraints>

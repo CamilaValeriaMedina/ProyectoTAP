@@ -7,7 +7,7 @@
 
 <GridPane xmlns="http://javafx.com/javafx"
           xmlns:fx="http://javafx.com/fxml"
-          fx:controller="com.example.consultasmedicas.DoctorController"
+          fx:controller="controller.DoctorController"
           stylesheets="@css/doctor.css">
 
     <rowConstraints>
