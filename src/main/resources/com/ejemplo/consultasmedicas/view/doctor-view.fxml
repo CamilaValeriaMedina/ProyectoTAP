@@ -27,7 +27,8 @@
         <VBox alignment="CENTER" spacing="8">
             <FontIcon iconLiteral="fas-user-md" iconSize="54" styleClass="icon-perfil"/>
             <Label fx:id="doctorNameLabel" text="Dr. Nombre" styleClass="nombre-doctor"/>
-            <Label fx:id="doctorSpecializationLabel" text="Especialidad" styleClass="especialidad"/>
+            <Label fx:id="doctorSpecialtyLabel" text="Especialidad" styleClass="especialidad"/>
+            <Label fx:id="doctorLicenseLabel" text="Licencia: ---" styleClass="licencia-doctor"/>
         </VBox>
 
         <Separator styleClass="separador-menu"/>

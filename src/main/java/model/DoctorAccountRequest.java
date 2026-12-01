@@ -5,13 +5,15 @@ public class DoctorAccountRequest {
     private String email;
     private String password;
     private String name;
-    private String specialization;
+    private String specialty;
+    private String licenseNumber;
 
-    public DoctorAccountRequest(String email, String password, String name, String specialization) {
+    public DoctorAccountRequest(String email, String password, String name, String specialty, String licenseNumber) {
         this.email = email;
         this.password = password;
         this.name = name;
-        this.specialization = specialization;
+        this.specialty = specialty;
+        this.licenseNumber = licenseNumber;
     }
 
     public DoctorAccountRequest() {}
@@ -28,8 +30,11 @@ public class DoctorAccountRequest {
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
-    public String getSpecialization() { return specialization; }
-    public void setSpecialization(String specialization) { this.specialization = specialization; }
+    public String getSpecialty() { return specialty; }
+    public void setSpecialty(String specialty) { this.specialty = specialty; }
+
+    public String getLicenseNumber() { return licenseNumber; }
+    public void setLicenseNumber(String licenseNumber) { this.licenseNumber = licenseNumber; }
 
     @Override
     public boolean equals(Object o) {

@@ -31,20 +31,28 @@ public class Comment {
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
+
     public String getPatientId() { return patientId; }
     public void setPatientId(String patientId) { this.patientId = patientId; }
+
     public String getDoctorId() { return doctorId; }
     public void setDoctorId(String doctorId) { this.doctorId = doctorId; }
+
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
+
     public String getContent() { return content; }
     public void setContent(String content) { this.content = content; }
+
     public boolean isFromAlert() { return fromAlert; }
     public void setFromAlert(boolean fromAlert) { this.fromAlert = fromAlert; }
+
     public String getDate() { return date; }
     public void setDate(String date) { this.date = date; dateObj = LocalDate.parse(date); }
+
     public String getTime() { return time; }
     public void setTime(String time) { this.time = time; timeObj = LocalTime.parse(time); }
+
     public LocalDate getDateObj() { return dateObj; }
     public LocalTime getTimeObj() { return timeObj; }
 

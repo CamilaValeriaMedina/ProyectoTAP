@@ -56,7 +56,7 @@
 
             <VBox alignment="CENTER" fx:id="userLoginForm" spacing="16" styleClass="authentication-form" fillWidth="false">
                 <FontIcon iconLiteral="fas-shield-alt" iconSize="36" iconColor="#3A0CA3"/>
-                <Label text="Bienvenido de nuevo" styleClass="text-subtitle1"/>
+                <Label text="¡Bienvenido de nuevo!" styleClass="text-subtitle1"/>
 
                 <GridPane alignment="CENTER">
                     <Label text="Correo electrónico" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
@@ -78,12 +78,14 @@
                     <Label text="Email profesional" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                     <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                     <Label text="Especialidad" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                    <Label text="Contraseña" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label text="Licencia" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label text="Contraseña" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
 
                     <TextField fx:id="doctorEmailField" promptText="dr.nombre@clinica.com" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
                     <TextField fx:id="doctorNameField" promptText="Dr. Juan Pérez" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                    <TextField fx:id="doctorSpecializationField" promptText="Cardiología, Medicina General..." GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-                    <PasswordField fx:id="doctorPasswordField" promptText="Mínimo 8 caracteres" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <TextField fx:id="doctorSpecialtyField" promptText="Cardiología, Medicina General..." GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <TextField fx:id="doctorLicenseField" promptText="Ej. CED-8492014" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <PasswordField fx:id="doctorPasswordField" promptText="Mínimo 8 caracteres" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
                 </GridPane>
 
                 <Button fx:id="registerDoctorBtn" text=" Solicitar Registro" onAction="#registerDoctor">
