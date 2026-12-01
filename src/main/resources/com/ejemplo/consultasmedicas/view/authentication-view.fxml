@@ -11,7 +11,7 @@
 
     <HBox alignment="CENTER" spacing="14">
         <FontIcon iconLiteral="fas-heartbeat" iconSize="40" iconColor="#1EE3CF"/>
-        <Label text="HealthTrack Community" styleClass="text-title"/>
+        <Label text="Mi Consultorio Médico" styleClass="text-title"/>
     </HBox>
 
     <GridPane styleClass="auth-main-card" maxWidth="960">
@@ -22,9 +22,11 @@
 
         <VBox spacing="22" alignment="CENTER" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="auth-section1">
             <VBox alignment="TOP_CENTER" spacing="12">
-                <Label text="Monitoreo Clínico Integral" styleClass="text-subtitle1"/>
+                <Label text="Monitoreo Clínico" styleClass="text-subtitle1"/>
                 <Label text="Conectamos pacientes, médicos especialistas y familiares en tiempo real para un seguimiento médico seguro, preventivo y continuo."
+
                        fx:id="aboutUsLabel" maxWidth="Infinity" wrapText="true" styleClass="text-subtitle2"/>
+
             </VBox>
 
             <Separator opacity="0.25"/>

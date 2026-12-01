@@ -1,11 +1,11 @@
 package com.ejemplo.consultasmedicas;
 
-import javafx.application.HelloApplication;
+import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import java.io.IOException;
 
+import java.io.IOException;
 import java.net.URL;
 
 public class HelloApplication extends Application {
@@ -23,7 +23,7 @@ public class HelloApplication extends Application {
 
         FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
         Scene scene = new Scene(fxmlLoader.load(), 1200, 760);
-        stage.setTitle("HealthTrack Community");
+        stage.setTitle("Consultas Médicas");
         stage.setScene(scene);
         stage.show();
     }

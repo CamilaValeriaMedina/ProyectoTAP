@@ -9,6 +9,8 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import java.net.URL;
+
 public class AuthController {
 
     @FXML private Label aboutUsLabel;
@@ -49,22 +51,37 @@ public class AuthController {
     @FXML
     public void login() throws IOException {
         String email = loginEmailField.getText() != null ? loginEmailField.getText().trim().toLowerCase() : "";
-        String viewPath = "/com/ejemplo/consultasmedicas/view/patient-view.fxml";
+        String fileName = "patient-view.fxml";
 
         if (email.contains("admin")) {
-            viewPath = "/com/ejemplo/consultasmedicas/view/admin-view.fxml";
+            fileName = "admin-view.fxml";
         } else if (email.contains("doctor")) {
-            viewPath = "/com/ejemplo/consultasmedicas/view/doctor-view.fxml";
+            fileName = "doctor-view.fxml";
         } else if (email.contains("family")) {
-            viewPath = "/com/ejemplo/consultasmedicas/view/family-view.fxml";
+            fileName = "family-view.fxml";
+        }
+
+        ClassLoader cl = Thread.currentThread().getContextClassLoader();
+        URL url = cl.getResource("com/ejemplo/consultasmedicas/view/" + fileName);
+        if (url == null) {
+            url = cl.getResource("com.ejemplo.consultasmedicas.view/" + fileName);
+        }
+
+        if (url == null) {
+            throw new IllegalStateException("No se encontró el archivo FXML: " + fileName);
         }
 
         Stage stage = (Stage) loginEmailField.getScene().getWindow();
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(viewPath));
+        FXMLLoader loader = new FXMLLoader(url);
         stage.setScene(new Scene(loader.load(), 1280, 800));
     }
 
-    @FXML public void registerDoctor() {}
-    @FXML public void registerPatient() {}
-    @FXML public void registerFamily() {}
+    @FXML
+    public void registerDoctor() {}
+
+    @FXML
+    public void registerPatient() {}
+
+    @FXML
+    public void registerFamily() {}
 }
