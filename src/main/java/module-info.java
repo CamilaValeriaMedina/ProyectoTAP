@@ -10,9 +10,12 @@ module com.ejemplo.consultasmedicas {
         requires org.kordamp.bootstrapfx.core;
         requires eu.hansolo.tilesfx;
         requires org.kordamp.ikonli.fontawesome5;
+        requires java.sql;
+
 
         opens com.ejemplo.consultasmedicas to javafx.fxml;
         opens controller to javafx.fxml;
 
+        exports config;
         exports com.ejemplo.consultasmedicas;
         }
