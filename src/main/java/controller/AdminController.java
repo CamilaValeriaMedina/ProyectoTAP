@@ -50,3 +50,5 @@ public class AdminController {
         stage.setScene(new Scene(loader.load(), 1200, 760));
     }
 }
+
+
