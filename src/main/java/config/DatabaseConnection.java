@@ -1,11 +1,15 @@
 package config;
 
+import javafx.collections.ObservableList;
+import model.Metric;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
     private static DatabaseConnection instance;
+    public ObservableList<Metric> metrics;
     private Connection connection;
 
     private static final String URL = "jdbc:mysql://localhost:3306/consultas_medicas_db?useSSL=false&serverTimezone=UTC";
