@@ -6,13 +6,19 @@ public class Patient {
     private String password;
     private String name;
     private String doctorId;
+    private String familyMemberId;
+    private int age;
+    private String gender;
 
-    public Patient(String email, String password, String name) {
+    public Patient(String email, String password, String name,  String doctorId, String familyMemberId, int age, String gender) {
         this.id = "";
         this.email = email;
         this.password = password;
         this.name = name;
         this.doctorId = "";
+        this.familyMemberId = "";
+        this.age = age;
+        this.gender = gender;
     }
 
     public Patient() {}
@@ -31,6 +37,18 @@ public class Patient {
 
     public String getDoctorId() { return doctorId; }
     public void setDoctorId(String doctorId) { this.doctorId = doctorId; }
+
+    public String getFamilyMemberId() { return familyMemberId; }
+    public void setFamilyMemberId(String familyMemberId) { this.familyMemberId = familyMemberId; }
+
+    public int getAge() { return age; }
+    public void setAge(int age) { this.age = age; }
+
+    public String getGender() { return gender; }
+    public void setGender(String gender) { this.gender = gender; }
+
+
+
 
     @Override
     public String toString() {

@@ -34,10 +34,14 @@ public class FamilyMember {
     public void setName(String name) { this.name = name; }
 
     public List<String> getPatientsId() { return patientsId; }
-    public void setPatientsId(List<String> patientsId) { this.patientsId = patientsId; }
+    public void setPatientsId(List<String> patientsId) {
+        this.patientsId = (patientsId != null) ? patientsId : new ArrayList<>();
+    }
 
     public void addPatientId(String patientId) {
-        patientsId.add(patientId);
+        if (patientId != null && !patientsId.contains(patientId)) {
+            patientsId.add(patientId);
+        }
     }
 
     @Override
@@ -48,4 +52,3 @@ public class FamilyMember {
         return d.getId().equals(id);
     }
 }
-

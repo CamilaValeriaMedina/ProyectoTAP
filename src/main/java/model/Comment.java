@@ -21,10 +21,10 @@ public class Comment {
         this.title = title;
         this.content = content;
         this.fromAlert = fromAlert;
-        dateObj = LocalDate.now();
-        date = dateObj.toString();
-        timeObj = LocalTime.now();
-        time = timeObj.toString();
+        this.dateObj = LocalDate.now();
+        this.date = dateObj.toString();
+        this.timeObj = LocalTime.now();
+        this.time = timeObj.toString();
     }
 
     public Comment() {}
@@ -48,10 +48,16 @@ public class Comment {
     public void setFromAlert(boolean fromAlert) { this.fromAlert = fromAlert; }
 
     public String getDate() { return date; }
-    public void setDate(String date) { this.date = date; dateObj = LocalDate.parse(date); }
+    public void setDate(String date) {
+        this.date = date;
+        if (date != null && !date.isEmpty()) this.dateObj = LocalDate.parse(date);
+    }
 
     public String getTime() { return time; }
-    public void setTime(String time) { this.time = time; timeObj = LocalTime.parse(time); }
+    public void setTime(String time) {
+        this.time = time;
+        if (time != null && !time.isEmpty()) this.timeObj = LocalTime.parse(time);
+    }
 
     public LocalDate getDateObj() { return dateObj; }
     public LocalTime getTimeObj() { return timeObj; }

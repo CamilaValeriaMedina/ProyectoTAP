@@ -100,10 +100,15 @@
                     <Label text="Email" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                     <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                     <Label text="Contraseña" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label text="Edad" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label text="Género" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
 
                     <TextField fx:id="patientEmailField" promptText="paciente@correo.com" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
                     <TextField fx:id="patientNameField" promptText="María García" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
                     <PasswordField fx:id="patientPasswordField" promptText="Mínimo 8 caracteres" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <TextField fx:id="patientAgeField" promptText="25" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <TextField fx:id="patientGenderField" promptText="Mujer" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
                 </GridPane>
 
                 <Button fx:id="registerPatientBtn" text=" Crear Cuenta" onAction="#registerPatient">

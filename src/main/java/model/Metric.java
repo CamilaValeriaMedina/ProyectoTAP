@@ -22,12 +22,22 @@ public abstract class Metric {
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
+
     public String getUserId() { return userId; }
     public void setUserId(String userId) { this.userId = userId; }
+
     public String getDate() { return date; }
-    public void setDate(String date) { this.date = date; dateObj = LocalDate.parse(date); }
+    public void setDate(String date) {
+        this.date = date;
+        if (date != null && !date.isEmpty()) this.dateObj = LocalDate.parse(date);
+    }
+
     public String getTime() { return time; }
-    public void setTime(String time) { this.time = time; timeObj = LocalTime.parse(time); }
+    public void setTime(String time) {
+        this.time = time;
+        if (time != null && !time.isEmpty()) this.timeObj = LocalTime.parse(time);
+    }
+
     public LocalDate getDateObj() { return dateObj; }
     public LocalTime getTimeObj() { return timeObj; }
 
