@@ -1,0 +1,49 @@
+package views;
+
+import model.PressureMetric;
+import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
+
+public class PressureDisplay extends MetricDisplay {
+
+    private final Label systolic;
+    private final Label diastolic;
+    private final Label systolicTitle;
+    private final Label diastolicTitle;
+
+    public PressureDisplay(PressureMetric p) {
+        super(p);
+
+        metricTitle.setText("Presión arterial");
+
+        systolic = new Label(p.getSystolic() + " mmHg");
+        diastolic = new Label(p.getDiastolic() + " mmHg");
+        systolicTitle = new Label("Presión sistólica:");
+        diastolicTitle = new Label("Presión diastólica:");
+
+        GridPane grid = new GridPane();
+        grid.add(systolicTitle, 0, 0);
+        grid.add(diastolicTitle, 0, 1);
+        grid.add(systolic, 1, 0);
+        grid.add(diastolic, 1, 1);
+
+        grid.setVgap(spacing);
+        grid.setHgap(spacing);
+
+        metric.getChildren().add(grid);
+
+        addCss();
+    }
+
+    @Override
+    protected void addCss() {
+        super.addCss();
+
+        this.getStyleClass().add("metric-card-pressure");
+
+        systolic.getStyleClass().add("metric-field-value");
+        diastolic.getStyleClass().add("metric-field-value");
+        systolicTitle.getStyleClass().add("metric-field-title");
+        diastolicTitle.getStyleClass().add("metric-field-title");
+    }
+}

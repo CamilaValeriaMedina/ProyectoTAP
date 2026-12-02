@@ -1,6 +1,7 @@
 package model;
 
 public class Doctor {
+    public String getSpecialty;
     private String adminId;
     private String id;
     private String email;
