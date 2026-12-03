@@ -65,6 +65,10 @@ public class ChartFactory {
         LineChart<String, Number> lineChart = new LineChart<>(xAxis, yAxis);
         lineChart.setAnimated(false);
         lineChart.setCreateSymbols(true);
+        // tamaño mínimo para que la gráfica no se vea recortada dentro de las pestañas
+        lineChart.setMinHeight(380);
+        lineChart.setPrefHeight(420);
+        lineChart.setMaxWidth(Double.MAX_VALUE);
 
         switch (type) {
             case PRESSURE -> configurePressureChart(lineChart, yAxis, metrics);

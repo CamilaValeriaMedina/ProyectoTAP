@@ -199,19 +199,19 @@
 
                 <TabPane tabClosingPolicy="UNAVAILABLE" fx:id="chartsTab">
                     <Tab text="Presión Arterial">
-                        <ScrollPane fitToWidth="true"><VBox fx:id="bloodPressureChartContainer" alignment="CENTER"/></ScrollPane>
+                        <VBox fx:id="bloodPressureChartContainer" alignment="CENTER" minHeight="420"><padding><Insets top="15" bottom="15" left="10" right="10"/></padding></VBox>
                     </Tab>
                     <Tab text="Glucosa">
-                        <ScrollPane fitToWidth="true"><VBox fx:id="glucoseChartContainer" alignment="CENTER"/></ScrollPane>
+                        <VBox fx:id="glucoseChartContainer" alignment="CENTER" minHeight="420"><padding><Insets top="15" bottom="15" left="10" right="10"/></padding></VBox>
                     </Tab>
                     <Tab text="Frecuencia Cardíaca">
-                        <ScrollPane fitToWidth="true"><VBox fx:id="heartRateChartContainer" alignment="CENTER"/></ScrollPane>
+                        <VBox fx:id="heartRateChartContainer" alignment="CENTER" minHeight="420"><padding><Insets top="15" bottom="15" left="10" right="10"/></padding></VBox>
                     </Tab>
                     <Tab text="Peso / IMC">
-                        <ScrollPane fitToWidth="true"><VBox fx:id="weightChartContainer" alignment="CENTER"/></ScrollPane>
+                        <VBox fx:id="weightChartContainer" alignment="CENTER" minHeight="420"><padding><Insets top="15" bottom="15" left="10" right="10"/></padding></VBox>
                     </Tab>
                     <Tab text="Oxígeno (SpO2)">
-                        <ScrollPane fitToWidth="true"><VBox fx:id="oxygenChartContainer" alignment="CENTER"/></ScrollPane>
+                        <VBox fx:id="oxygenChartContainer" alignment="CENTER" minHeight="420"><padding><Insets top="15" bottom="15" left="10" right="10"/></padding></VBox>
                     </Tab>
                 </TabPane>
             </VBox>

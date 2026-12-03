@@ -5,6 +5,7 @@ import model.*;
 import patterns.factory.ChartFactory;
 import patterns.factory.MetricDisplayFactory;
 import alerta.AlertUtil;
+import util.SearchUtil;
 import views.*;
 import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
@@ -117,6 +118,9 @@ public class DoctorController {
         hideAllSections();
         dashboardSection.setVisible(true);
         dashboardSection.setManaged(true);
+
+        // Filtra la lista de pacientes mientras se escribe
+        searchPatientField.textProperty().addListener((obs, oldText, newText) -> applyPatientsFilter(newText));
     }
 
     public void setLoggedUser(DoctorDAO dao, Doctor logged, PatientDAO allPatientsDAO) {
@@ -130,7 +134,10 @@ public class DoctorController {
         this.requestDAO = new MonitoringRequestDAO(logged);
         this.requests = requestDAO.getAll();
 
-        doctorNameLabel.setText("Dr. " + logged.getName());
+        // evita "Dr. Dr." si el nombre ya trae el título
+        String doctorName = logged.getName() == null ? "" : logged.getName().trim();
+        boolean hasTitle = doctorName.toLowerCase().matches("^dra?\\.?\\s.*");
+        doctorNameLabel.setText(hasTitle ? doctorName : "Dr. " + doctorName);
         if (doctorSpecialtyLabel != null) {
             doctorSpecialtyLabel.setText(logged.getSpecialty());
         }
@@ -328,20 +335,24 @@ public class DoctorController {
     }
 
     public void filterPatientsList(ActionEvent event) {
-        String filter = searchPatientField.getText().toLowerCase();
-        searchPatientField.clear();
-        removeFilters();
+        applyPatientsFilter(searchPatientField.getText());
+    }
 
+    /**
+     * Muestra solo los pacientes cuyo nombre o correo coinciden con el texto.
+     * No distingue mayúsculas ni acentos y acepta varias palabras.
+     */
+    private void applyPatientsFilter(String filter) {
         for (Node i : patientsListContainer.getChildren()) {
             if (!(i instanceof PatientDisplay display)) continue;
-            boolean match = display.getPatientName().toLowerCase().contains(filter) ||
-                    display.getPatientEmail().toLowerCase().contains(filter);
+            boolean match = SearchUtil.matches(filter, display.getPatientName(), display.getPatientEmail());
             i.setVisible(match);
             i.setManaged(match);
         }
     }
 
     public void removePatientsFilters(ActionEvent event) {
+        searchPatientField.clear();   // el listener vuelve a mostrar todos
         removeFilters();
     }
 

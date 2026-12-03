@@ -9,6 +9,7 @@ import patterns.factory.MetricDisplayFactory;
 import alerta.AlertUtil;
 import views.MetricDisplay;
 import views.PatientDisplay;
+import util.SearchUtil;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
@@ -75,6 +76,9 @@ public class FamilyController {
         hideAllSections();
         dashboardSection.setManaged(true);
         dashboardSection.setVisible(true);
+
+        // Filtra la lista de pacientes mientras se escribe
+        searchPatientField.textProperty().addListener((obs, oldText, newText) -> applyPatientsFilter(newText));
     }
 
     public void setLoggedUser(FamilyMemberDAO familyDAO, FamilyMember logged, PatientDAO patientDAO) {
@@ -228,20 +232,24 @@ public class FamilyController {
     }
 
     public void filterPatients(ActionEvent actionEvent) {
-        String filter = searchPatientField.getText().toLowerCase();
-        searchPatientField.clear();
-        removeFilters();
+        applyPatientsFilter(searchPatientField.getText());
+    }
 
+    /**
+     * Muestra solo los pacientes cuyo nombre o correo coinciden con el texto.
+     * No distingue mayúsculas ni acentos y acepta varias palabras.
+     */
+    private void applyPatientsFilter(String filter) {
         for (Node i : patientsContainer.getChildren()) {
             if (!(i instanceof PatientDisplay display)) continue;
-            boolean match = display.getPatientName().toLowerCase().contains(filter) ||
-                    display.getPatientEmail().toLowerCase().contains(filter);
+            boolean match = SearchUtil.matches(filter, display.getPatientName(), display.getPatientEmail());
             i.setVisible(match);
             i.setManaged(match);
         }
     }
 
     public void clearFilter(ActionEvent actionEvent) {
+        searchPatientField.clear();   // el listener vuelve a mostrar todos
         removeFilters();
     }
 

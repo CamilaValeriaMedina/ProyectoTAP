@@ -130,13 +130,19 @@ public class DoctorDisplay extends HBox {
         return acceptBtn;
     }
 
+    // Funcionan tanto para un médico (d) como para una solicitud (r)
     public String getDoctorName() {
-        return d.getName();
+        if (d != null) return d.getName();
+        return r != null ? r.getName() : "";
     }
 
     public String getDoctorEmail() {
-        return d.getEmail();
+        if (d != null) return d.getEmail();
+        return r != null ? r.getEmail() : "";
     }
 
-    public String getDoctorSpecialty() { return d.getSpecialty; }
+    public String getDoctorSpecialty() {
+        if (d != null) return d.getSpecialty();
+        return r != null ? r.getSpecialty() : "";
+    }
 }

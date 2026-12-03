@@ -223,29 +223,19 @@
 
                 <TabPane tabClosingPolicy="UNAVAILABLE" fx:id="historyTab" tabMaxWidth="Infinity">
                     <Tab text="Presión Arterial">
-                        <ScrollPane fitToWidth="true">
-                            <VBox fx:id="historyPressureContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
-                        </ScrollPane>
+                        <VBox fx:id="historyPressureContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
                     </Tab>
                     <Tab text="Frecuencia Cardíaca">
-                        <ScrollPane fitToWidth="true">
-                            <VBox fx:id="historyHeartRateContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
-                        </ScrollPane>
+                        <VBox fx:id="historyHeartRateContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
                     </Tab>
                     <Tab text="Glucosa">
-                        <ScrollPane fitToWidth="true">
-                            <VBox fx:id="historyGlucoseContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
-                        </ScrollPane>
+                        <VBox fx:id="historyGlucoseContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
                     </Tab>
                     <Tab text="Peso / IMC">
-                        <ScrollPane fitToWidth="true">
-                            <VBox fx:id="historyWeightContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
-                        </ScrollPane>
+                        <VBox fx:id="historyWeightContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
                     </Tab>
                     <Tab text="Oxígeno (SpO2)">
-                        <ScrollPane fitToWidth="true">
-                            <VBox fx:id="historyOxygenContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
-                        </ScrollPane>
+                        <VBox fx:id="historyOxygenContainer" spacing="14"><padding><Insets top="18" bottom="18" left="10" right="10"/></padding></VBox>
                     </Tab>
                 </TabPane>
             </VBox>

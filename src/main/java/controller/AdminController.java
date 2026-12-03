@@ -4,6 +4,7 @@ import alerta.AlertUtil;
 import daos.*;
 import model.*;
 import patterns.factory.ChartFactory;
+import util.SearchUtil;
 import views.DoctorDisplay;
 import views.PatientDisplay;
 import javafx.application.Platform;
@@ -35,7 +36,7 @@ import java.io.IOException;
  *     <li>Cerrar sesión y regresar a la pantalla de inicio.</li>
  * </ul>
  *
- * @author Camila Medina
+ * @author Equipo ConsultasMedicas
  * @version 1.1
  */
 public class AdminController {
@@ -110,6 +111,10 @@ public class AdminController {
         loadDoctors();
         refreshRequests();
         loadDoctorRequests();
+
+        // Filtrado en vivo mientras se escribe en las barras de búsqueda
+        searchDoctorField.textProperty().addListener((obs, oldText, newText) -> startDoctorFilter(newText));
+        searchPatientField.textProperty().addListener((obs, oldText, newText) -> startFilter(newText));
         updateUsersChart();
 
         /*Doctor d = new Doctor("doctorprueba@gmail.com", "password1", "Prueba", "Prueba");
@@ -384,16 +389,7 @@ public class AdminController {
      * @param actionEvent evento del botón o del campo de búsqueda
      */
     public void filterDoctors(ActionEvent actionEvent) {
-        String filter = searchDoctorField.getText();
-
-        searchDoctorField.clear();
-
-        // inicia el filtro en otro hilo
-        Thread t = new Thread(() -> {
-            removeDoctorFilters();
-            startDoctorFilter(filter);
-        });
-        t.start();
+        startDoctorFilter(searchDoctorField.getText());
     }
 
     /**
@@ -402,32 +398,36 @@ public class AdminController {
      * @param actionEvent evento del botón
      */
     public void clearDoctorFilters(ActionEvent actionEvent) {
-        Thread t = new Thread(this::removeDoctorFilters);
-        t.start();
+        searchDoctorField.clear();
+        removeDoctorFilters();
     }
 
 
     /**
-     * Oculta los médicos que no coinciden con el texto buscado.
+     * Muestra solo los médicos cuyo nombre, correo o especialidad coinciden
+     * con el texto buscado. La comparación se hace en un hilo secundario y
+     * el resultado se aplica de una sola vez en el hilo de JavaFX.
      *
      * @param filter texto a buscar
      */
     public void startDoctorFilter(String filter) {
-        for (Node i: allDoctorsContainer.getChildren()) {
-            if (!(i instanceof DoctorDisplay)) continue;
-            DoctorDisplay d = (DoctorDisplay) i;
+        // copia de la lista para recorrerla con seguridad desde otro hilo
+        java.util.List<Node> nodes = new java.util.ArrayList<>(allDoctorsContainer.getChildren());
 
-            if (d.getDoctorName().contains(filter) ||
-                    d.getDoctorEmail().contains(filter) ||
-                    d.getDoctorSpecialty().contains(filter)) {
-                continue;
+        Thread t = new Thread(() -> {
+            java.util.Map<Node, Boolean> result = new java.util.HashMap<>();
+            for (Node i : nodes) {
+                if (!(i instanceof DoctorDisplay d)) continue;
+                result.put(i, SearchUtil.matches(filter,
+                        d.getDoctorName(), d.getDoctorEmail(), d.getDoctorSpecialty()));
             }
-
-            Platform.runLater(() -> {
-                i.setVisible(false);
-                i.setManaged(false);
-            });
-        }
+            Platform.runLater(() -> result.forEach((node, match) -> {
+                node.setVisible(match);
+                node.setManaged(match);
+            }));
+        });
+        t.setDaemon(true);
+        t.start();
     }
 
     /**
@@ -531,14 +531,7 @@ public class AdminController {
      * @param actionEvent evento del botón o del campo de búsqueda
      */
     public void filterPatients(ActionEvent actionEvent) {
-        String filter = searchPatientField.getText();
-        searchPatientField.clear();
-
-        removeFilters();
-
-        //inicia el filtro en otro hilo para no congelar el de javafx
-        Thread t = new Thread(() -> startFilter(filter));
-        t.start();
+        startFilter(searchPatientField.getText());
     }
 
     /**
@@ -547,29 +540,34 @@ public class AdminController {
      * @param actionEvent evento del botón
      */
     public void clearPatientFilters(ActionEvent actionEvent) {
-        Thread t = new Thread(() -> removeFilters());
-        t.start();
+        searchPatientField.clear();
+        removeFilters();
     }
 
 
     /**
-     * Oculta los pacientes que no coinciden con el texto buscado.
+     * Muestra solo los pacientes cuyo nombre o correo coinciden con el texto
+     * buscado. La comparación se hace en un hilo secundario y el resultado
+     * se aplica de una sola vez en el hilo de JavaFX.
      *
      * @param filter texto a buscar
      */
     public void startFilter(String filter) {
-        for (Node i: patientsContainer.getChildren()) {
-            if (!(i instanceof PatientDisplay)) continue;
+        java.util.List<Node> nodes = new java.util.ArrayList<>(patientsContainer.getChildren());
 
-            if ( ((PatientDisplay)i).getPatientName().contains(filter) ||
-                    ((PatientDisplay)i).getPatientEmail().contains(filter))
-                continue;
-
-            Platform.runLater(() -> {
-                i.setVisible(false);
-                i.setManaged(false);
-            });
-        }
+        Thread t = new Thread(() -> {
+            java.util.Map<Node, Boolean> result = new java.util.HashMap<>();
+            for (Node i : nodes) {
+                if (!(i instanceof PatientDisplay p)) continue;
+                result.put(i, SearchUtil.matches(filter, p.getPatientName(), p.getPatientEmail()));
+            }
+            Platform.runLater(() -> result.forEach((node, match) -> {
+                node.setVisible(match);
+                node.setManaged(match);
+            }));
+        });
+        t.setDaemon(true);
+        t.start();
     }
 
     /**
