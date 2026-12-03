@@ -12,7 +12,7 @@ public class DatabaseConnection {
     public ObservableList<Metric> metrics;
     private Connection connection;
 
-    private static final String URL = "jdbc:mysql://localhost:3306/consultas_medicas_db?useSSL=false&serverTimezone=UTC";
+    private static final String URL = "jdbc:mysql://localhost:3306/consultas_medicas_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
     private static final String USER = "root";
     private static final String PASSWORD = "Spidey06";
 
@@ -21,13 +21,16 @@ public class DatabaseConnection {
             Class.forName("com.mysql.cj.jdbc.Driver");
             this.connection = DriverManager.getConnection(URL, USER, PASSWORD);
         } catch (ClassNotFoundException | SQLException e) {
+            System.err.println("No se pudo conectar a MySQL: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
     public static synchronized DatabaseConnection getInstance() {
         try {
-            if (instance == null || instance.getConnection().isClosed()) {
+            if (instance == null
+                    || instance.getConnection() == null
+                    || instance.getConnection().isClosed()) {
                 instance = new DatabaseConnection();
             }
         } catch (SQLException e) {
@@ -40,4 +43,3 @@ public class DatabaseConnection {
         return connection;
     }
 }
-

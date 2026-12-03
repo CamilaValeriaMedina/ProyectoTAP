@@ -10,6 +10,11 @@ import java.util.UUID;
 
 public class AdminDAO implements DAO<Admin> {
 
+    // administradora principal del sistema (yo)
+    public static final String DEFAULT_ADMIN_NAME = "Camila Medina";
+    public static final String DEFAULT_ADMIN_EMAIL = "camilamedina@gmail.com";
+    public static final String DEFAULT_ADMIN_PASSWORD = "admin666";
+
     private final Connection conn;
     private final ObservableList<Admin> administrators;
 
@@ -17,6 +22,31 @@ public class AdminDAO implements DAO<Admin> {
         this.conn = DatabaseConnection.getInstance().getConnection();
         this.administrators = FXCollections.observableArrayList();
         loadAll();
+        ensureDefaultAdmin();
+    }
+
+    /**
+     * Garantiza que la administradora principal exista en la base de datos
+     * con el correo y la contraseña definidos arriba.
+     * - Si no existe, la crea.
+     * - Si ya existe pero con otra contraseña, la actualiza.
+     */
+    private void ensureDefaultAdmin() {
+        Admin existing = null;
+        for (Admin a : administrators) {
+            if (a.getEmail() != null && a.getEmail().equalsIgnoreCase(DEFAULT_ADMIN_EMAIL)) {
+                existing = a;
+                break;
+            }
+        }
+
+        if (existing == null) {
+            Admin admin = new Admin(DEFAULT_ADMIN_EMAIL, DEFAULT_ADMIN_PASSWORD, DEFAULT_ADMIN_NAME);
+            create(admin);
+        } else if (!DEFAULT_ADMIN_PASSWORD.equals(existing.getPassword())) {
+            existing.setPassword(DEFAULT_ADMIN_PASSWORD);
+            update(existing);
+        }
     }
 
     private void loadAll() {

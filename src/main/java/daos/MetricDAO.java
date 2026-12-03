@@ -56,6 +56,14 @@ public class MetricDAO implements DAO<Metric> {
         }
     }
 
+    /**
+     * Convierte un valor DOUBLE de la base de datos al int que usan los modelos.
+     * Se redondea en lugar de truncar (ej. 119.6 -> 120).
+     */
+    private static int toInt(double value) {
+        return (int) Math.round(value);
+    }
+
     private Metric instantiateMetric(ResultSet rs) throws SQLException {
         Metric m = switch (type) {
             case HEART_RATE -> new HeartRateMetric();
@@ -71,13 +79,42 @@ public class MetricDAO implements DAO<Metric> {
         m.setUserId(rs.getString("user_id"));
         m.setDate(rs.getString("date"));
 
+        double value1 = rs.getDouble("value1");
+        double value2 = rs.getDouble("value2");
+
+        // Cada subclase tiene su propio setter; Metric no tiene setValue().
         if (m instanceof PressureMetric pm) {
-            pm.setSystolic(rs.getDouble("value1"));
-            pm.setDiastolic(rs.getDouble("value2"));
-        } else {
-            m.setValue(rs.getDouble("value1"));
+            pm.setSystolic(toInt(value1));
+            pm.setDiastolic(toInt(value2));
+        } else if (m instanceof GlucoseMetric gm) {
+            gm.setGlucose(toInt(value1));
+        } else if (m instanceof HeartRateMetric hrm) {
+            hrm.setHeartRate(toInt(value1));
+        } else if (m instanceof OxygenMetric om) {
+            om.setOxygen(toInt(value1));
+        } else if (m instanceof WeightMetric wm) {
+            // value1 = peso (kg), value2 = altura (cm). El IMC se recalcula solo.
+            wm.setHeight(toInt(value2));
+            wm.setWeight(toInt(value1));
         }
         return m;
+    }
+
+    /** Valor que se guarda en la columna value1. */
+    private static double getValue1(Metric m) {
+        if (m instanceof PressureMetric pm)    return pm.getSystolic();
+        if (m instanceof GlucoseMetric gm)     return gm.getGlucose();
+        if (m instanceof HeartRateMetric hrm)  return hrm.getHeartRate();
+        if (m instanceof OxygenMetric om)      return om.getOxygen();
+        if (m instanceof WeightMetric wm)      return wm.getWeight();
+        return 0;
+    }
+
+    /** Valor que se guarda en la columna value2. */
+    private static double getValue2(Metric m) {
+        if (m instanceof PressureMetric pm) return pm.getDiastolic();
+        if (m instanceof WeightMetric wm)   return wm.getHeight();
+        return 0;
     }
 
     @Override
@@ -117,14 +154,8 @@ public class MetricDAO implements DAO<Metric> {
             pstmt.setString(1, m.getId());
             pstmt.setString(2, m.getUserId());
             pstmt.setString(3, metricTypeName);
-
-            if (m instanceof PressureMetric pm) {
-                pstmt.setDouble(4, pm.getSystolic());
-                pstmt.setDouble(5, pm.getDiastolic());
-            } else {
-                pstmt.setDouble(4, m.getValue());
-                pstmt.setDouble(5, 0);
-            }
+            pstmt.setDouble(4, getValue1(m));
+            pstmt.setDouble(5, getValue2(m));
             pstmt.setString(6, m.getDate());
             pstmt.executeUpdate();
 
@@ -139,13 +170,8 @@ public class MetricDAO implements DAO<Metric> {
         if (!metrics.contains(m)) return;
         String sql = "UPDATE metrics SET value1 = ?, value2 = ?, date = ? WHERE id = ?";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            if (m instanceof PressureMetric pm) {
-                pstmt.setDouble(1, pm.getSystolic());
-                pstmt.setDouble(2, pm.getDiastolic());
-            } else {
-                pstmt.setDouble(1, m.getValue());
-                pstmt.setDouble(2, 0);
-            }
+            pstmt.setDouble(1, getValue1(m));
+            pstmt.setDouble(2, getValue2(m));
             pstmt.setString(3, m.getDate());
             pstmt.setString(4, m.getId());
             pstmt.executeUpdate();
