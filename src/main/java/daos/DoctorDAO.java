@@ -47,7 +47,7 @@ public class DoctorDAO implements DAO<Doctor> {
                     d.setEmail(rs.getString("email"));
                     d.setPassword(rs.getString("password"));
                     d.setSpecialty(rs.getString("specialty"));
-                    d.setLicenseNumber(rs.getString("license number"));
+                    d.setLicenseNumber(rs.getString("license_number"));
                     doctors.add(d);
                 }
             }
