@@ -78,6 +78,7 @@ public class AdminController {
 
         loadPatients();
         loadDoctors();
+        refreshRequests();
         loadDoctorRequests();
 
         /*Doctor d = new Doctor("doctorprueba@gmail.com", "password1", "Prueba", "Prueba");
@@ -87,12 +88,14 @@ public class AdminController {
     /******************************* MOSTRAR SECCIONES *****************************************/
 
     public void showDashboard(ActionEvent actionEvent) {
+        refreshRequests();
         hideAllSections();
         dashboardSection.setVisible(true);
         dashboardSection.setManaged(true);
     }
 
     public void showPendingDoctors(ActionEvent actionEvent) {
+        refreshRequests();
         hideAllSections();
         pendingDoctorsSection.setVisible(true);
         pendingDoctorsSection.setManaged(true);
@@ -129,13 +132,23 @@ public class AdminController {
 
     /******************************* SECCIÓN DE DASHBOARD *****************************************/
 
+    /** Recarga las solicitudes desde la base de datos (bandeja siempre al día). */
+    private void refreshRequests() {
+        if (requestDAO != null) requestDAO.refresh();
+    }
+
+    private void updatePendingCount() {
+        Platform.runLater(() -> pendingDoctorsLabel.setText("" + requests.size()));
+    }
+
     private void loadDoctorRequests() {
+        pendingDoctorsContainer.getChildren().clear();
         for (DoctorAccountRequest i: requests) {
             DoctorDisplay display = new DoctorDisplay(i);
             addDoctorAccountDisplayEvents(display);
             pendingDoctorsContainer.getChildren().addFirst(display);
-            pendingDoctorsLabel.setText("" + requests.size());
         }
+        updatePendingCount();
 
         requests.addListener((ListChangeListener<DoctorAccountRequest>) change -> {
             while (change.next()) {
@@ -150,6 +163,7 @@ public class AdminController {
                     for (DoctorAccountRequest i: change.getRemoved()) {
                         removeDoctorRequest(i);
                     }
+                    updatePendingCount();
 
                 }
 
@@ -161,7 +175,7 @@ public class AdminController {
         DoctorDisplay display = new DoctorDisplay(r);
         addDoctorAccountDisplayEvents(display);
         pendingDoctorsContainer.getChildren().addFirst(display);
-        pendingDoctorsLabel.setText("" + requests.size());
+        updatePendingCount();
     }
 
     private void removeDoctorRequest(DoctorAccountRequest r) {

@@ -91,6 +91,8 @@
                 <Button fx:id="registerDoctorBtn" text=" Solicitar Registro" onAction="#registerDoctor">
                     <graphic><FontIcon iconLiteral="fas-user-plus" styleClass="button-icon"/></graphic>
                 </Button>
+                <Label fx:id="doctorMessageLabel" styleClass="form-message" wrapText="true" maxWidth="340"
+                       visible="false" managed="false"/>
             </VBox>
 
             <VBox alignment="CENTER" fx:id="patientRegisterForm" spacing="14" styleClass="authentication-form" fillWidth="false" visible="false">
@@ -114,6 +116,8 @@
                 <Button fx:id="registerPatientBtn" text=" Crear Cuenta" onAction="#registerPatient">
                     <graphic><FontIcon iconLiteral="fas-user-plus" styleClass="button-icon"/></graphic>
                 </Button>
+                <Label fx:id="patientMessageLabel" styleClass="form-message" wrapText="true" maxWidth="340"
+                       visible="false" managed="false"/>
             </VBox>
 
             <VBox alignment="CENTER" fx:id="familyRegisterForm" spacing="14" styleClass="authentication-form" fillWidth="false" visible="false">
@@ -132,6 +136,8 @@
                 <Button fx:id="registerFamilyBtn" text=" Crear Cuenta" onAction="#registerFamily">
                     <graphic><FontIcon iconLiteral="fas-user-plus" styleClass="button-icon"/></graphic>
                 </Button>
+                <Label fx:id="familyMessageLabel" styleClass="form-message" wrapText="true" maxWidth="340"
+                       visible="false" managed="false"/>
             </VBox>
         </StackPane>
     </GridPane>

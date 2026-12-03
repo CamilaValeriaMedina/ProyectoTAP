@@ -131,3 +131,24 @@
     -fx-hgap: 16;
     -fx-vgap: 16;
 }
+
+
+/* ---------- Mensajes de confirmación / error en los formularios ---------- */
+.form-message {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 14;
+    -fx-background-radius: 10;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.form-message-success {
+    -fx-text-fill: #1B7F4B;
+    -fx-background-color: #DDF7E9;
+}
+
+.form-message-error {
+    -fx-text-fill: #B3261E;
+    -fx-background-color: #FDE3E1;
+}

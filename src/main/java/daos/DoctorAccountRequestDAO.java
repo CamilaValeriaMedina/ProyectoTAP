@@ -42,6 +42,40 @@ public class DoctorAccountRequestDAO implements DAO<DoctorAccountRequest> {
         }
     }
 
+    /**
+     * Vuelve a leer la tabla doctor_account_requests y sincroniza la lista:
+     * agrega las solicitudes nuevas y quita las que ya no existen.
+     * Así la bandeja del administrador muestra también las solicitudes
+     * hechas desde otra sesión o computadora.
+     */
+    public void refresh() {
+        String sql = "SELECT * FROM doctor_account_requests";
+        java.util.List<DoctorAccountRequest> fromDb = new java.util.ArrayList<>();
+        try (Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) {
+                DoctorAccountRequest req = new DoctorAccountRequest();
+                req.setId(rs.getString("id"));
+                req.setName(rs.getString("name"));
+                req.setEmail(rs.getString("email"));
+                req.setPassword(rs.getString("password"));
+                req.setSpecialty(rs.getString("specialty"));
+                req.setLicenseNumber(rs.getString("license_number"));
+                fromDb.add(req);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return;
+        }
+
+        // quitar las que ya no están en la base de datos
+        requests.removeIf(r -> !fromDb.contains(r));
+        // agregar las nuevas
+        for (DoctorAccountRequest r : fromDb) {
+            if (!requests.contains(r)) requests.add(r);
+        }
+    }
+
     @Override
     public ObservableList<DoctorAccountRequest> getAll() {
         return requests;
