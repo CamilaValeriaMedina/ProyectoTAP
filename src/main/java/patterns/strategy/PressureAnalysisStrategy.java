@@ -5,6 +5,14 @@ import model.PressureMetric;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Estrategia que analiza las mediciones de presión arterial.
+ * <p>
+ * Una lectura es peligrosa si la sistólica es mayor a 140 o menor a 80 mmHg, o si la diastólica es mayor a 100 o menor a 70 mmHg.
+ *
+ * @author Camila Medina
+ * @version 1.1
+ */
 public class PressureAnalysisStrategy implements HealthAnalysisStrategy {
 
     private final List<PressureMetric> pressureList = new ArrayList<>();
@@ -12,6 +20,9 @@ public class PressureAnalysisStrategy implements HealthAnalysisStrategy {
     private double systolicAvg = 0;
     private double diastolicAvg = 0;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void analyze(List<Metric> metrics) {
         pressureList.clear();
@@ -37,24 +48,43 @@ public class PressureAnalysisStrategy implements HealthAnalysisStrategy {
         }
     }
 
+    /**
+     * Indica si una lectura de presión está fuera del rango seguro.
+     *
+     * @param systolic  presión sistólica en mmHg
+     * @param diastolic presión diastólica en mmHg
+     * @return {@code true} si la lectura es peligrosa
+     */
     private boolean isDangerous(double systolic, double diastolic) {
         return (systolic > 140 || diastolic > 100 || systolic < 80 || diastolic < 70);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getDangerousCount() {
         return dangerousCounter;
     }
 
+    /**
+     * @return el promedio de presión sistólica en mmHg
+     */
     @Override
     public double getPrimaryAverage() {
         return systolicAvg;
     }
 
+    /**
+     * @return el promedio de presión diastólica en mmHg
+     */
     public double getDiastolicAverage() {
         return diastolicAvg;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getRecommendation() {
         if (pressureList.isEmpty()) {

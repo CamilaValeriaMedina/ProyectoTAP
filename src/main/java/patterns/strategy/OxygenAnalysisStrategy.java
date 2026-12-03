@@ -5,12 +5,23 @@ import model.OxygenMetric;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Estrategia que analiza las mediciones de saturación de oxígeno (SpO2).
+ * <p>
+ * Una lectura es peligrosa si es menor a 90 %.
+ *
+ * @author Camila Medina
+ * @version 1.1
+ */
 public class OxygenAnalysisStrategy implements HealthAnalysisStrategy {
 
     private final List<OxygenMetric> oxygenList = new ArrayList<>();
     private int dangerousCounter = 0;
     private double oxygenAvg = 0;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void analyze(List<Metric> metrics) {
         oxygenList.clear();
@@ -34,20 +45,35 @@ public class OxygenAnalysisStrategy implements HealthAnalysisStrategy {
         }
     }
 
+    /**
+     * Indica si una lectura está fuera del rango seguro.
+     *
+     * @param oxygen saturación de oxígeno en porcentaje
+     * @return {@code true} si la lectura es peligrosa
+     */
     private boolean isDangerous(double oxygen) {
         return oxygen < 90;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getDangerousCount() {
         return dangerousCounter;
     }
 
+    /**
+     * @return el promedio de saturación de oxígeno
+     */
     @Override
     public double getPrimaryAverage() {
         return oxygenAvg;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getRecommendation() {
         if (oxygenList.isEmpty()) {

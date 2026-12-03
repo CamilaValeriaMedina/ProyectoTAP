@@ -5,12 +5,23 @@ import model.Metric;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Estrategia que analiza las mediciones de glucosa.
+ * <p>
+ * Una lectura es peligrosa si es mayor a 200 mg/dL o menor a 70 mg/dL.
+ *
+ * @author Camila Medina
+ * @version 1.1
+ */
 public class GlucoseAnalysisStrategy implements HealthAnalysisStrategy {
 
     private final List<GlucoseMetric> glucoseList = new ArrayList<>();
     private int dangerousCounter = 0;
     private double glucoseAvg = 0;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void analyze(List<Metric> metrics) {
         glucoseList.clear();
@@ -33,20 +44,35 @@ public class GlucoseAnalysisStrategy implements HealthAnalysisStrategy {
         }
     }
 
+    /**
+     * Indica si una lectura está fuera del rango seguro.
+     *
+     * @param glucose nivel de glucosa en mg/dL
+     * @return {@code true} si la lectura es peligrosa
+     */
     private boolean isDangerous(double glucose) {
         return (glucose > 200 || glucose < 70);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getDangerousCount() {
         return dangerousCounter;
     }
 
+    /**
+     * @return el promedio de glucosa en mg/dL
+     */
     @Override
     public double getPrimaryAverage() {
         return glucoseAvg;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getRecommendation() {
         if (glucoseList.isEmpty()) {

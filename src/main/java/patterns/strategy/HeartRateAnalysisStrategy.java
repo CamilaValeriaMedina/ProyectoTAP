@@ -5,12 +5,23 @@ import model.Metric;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Estrategia que analiza las mediciones de frecuencia cardiaca.
+ * <p>
+ * Una lectura es peligrosa si es mayor a 120 BPM o menor a 50 BPM.
+ *
+ * @author Camila Medina
+ * @version 1.1
+ */
 public class HeartRateAnalysisStrategy implements HealthAnalysisStrategy {
 
     private final List<HeartRateMetric> heartRateList = new ArrayList<>();
     private int dangerousCounter = 0;
     private double heartRateAvg = 0;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void analyze(List<Metric> metrics) {
         heartRateList.clear();
@@ -33,20 +44,35 @@ public class HeartRateAnalysisStrategy implements HealthAnalysisStrategy {
         }
     }
 
+    /**
+     * Indica si una lectura está fuera del rango seguro.
+     *
+     * @param heartRate frecuencia cardiaca en BPM
+     * @return {@code true} si la lectura es peligrosa
+     */
     private boolean isDangerous(double heartRate) {
         return (heartRate > 120 || heartRate < 50);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getDangerousCount() {
         return dangerousCounter;
     }
 
+    /**
+     * @return el promedio de frecuencia cardiaca en BPM
+     */
     @Override
     public double getPrimaryAverage() {
         return heartRateAvg;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getRecommendation() {
         if (heartRateList.isEmpty()) {

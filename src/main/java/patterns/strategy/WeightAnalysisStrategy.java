@@ -5,12 +5,23 @@ import model.WeightMetric;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Estrategia que analiza las mediciones de peso corporal (IMC).
+ * <p>
+ * Una lectura es peligrosa si el IMC es 35 o mayor, o menor a 16.
+ *
+ * @author Camila Medina
+ * @version 1.1
+ */
 public class WeightAnalysisStrategy implements HealthAnalysisStrategy {
 
     private final List<WeightMetric> weightList = new ArrayList<>();
     private int dangerousCounter = 0;
     private double bmiAvg = 0;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void analyze(List<Metric> metrics) {
         weightList.clear();
@@ -33,20 +44,35 @@ public class WeightAnalysisStrategy implements HealthAnalysisStrategy {
         }
     }
 
+    /**
+     * Indica si una lectura está fuera del rango seguro.
+     *
+     * @param bmi índice de masa corporal
+     * @return {@code true} si la lectura es peligrosa
+     */
     private boolean isDangerous(double bmi) {
         return (bmi >= 35 || bmi < 16);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int getDangerousCount() {
         return dangerousCounter;
     }
 
+    /**
+     * @return el promedio del IMC
+     */
     @Override
     public double getPrimaryAverage() {
         return bmiAvg;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getRecommendation() {
         if (weightList.isEmpty()) {
