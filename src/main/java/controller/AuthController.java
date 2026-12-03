@@ -35,30 +35,30 @@ public class AuthController {
     public VBox doctorRegisterForm;
     public TextField doctorEmailField;
     public TextField doctorNameField;
-    public TextField doctorSpecialtyField;   // mismo nombre que fx:id en el FXML
+    public TextField doctorSpecialtyField;
     public TextField doctorLicenseField;
     public PasswordField doctorPasswordField;
     public Button registerDoctorBtn;
     public Label doctorMessageLabel;
 
-    // Formulario de registro para paciente
+    // registro para paciente
     public VBox patientRegisterForm;
     public TextField patientEmailField;
     public TextField patientNameField;
-    public TextField patientAgeField;       // Opcional si está en el FXML
-    public ComboBox<String> patientGenderBox; // Opcional si está en el FXML
-    public TextField patientGenderField;      // campo de género que usa el FXML
+    public TextField patientAgeField;
+    public ComboBox<String> patientGenderBox;
+    public TextField patientGenderField;
     public PasswordField patientPasswordField;
     public Button registerPatientBtn;
     public Label patientMessageLabel;
 
-    // Formulario de login
+    // login
     public VBox userLoginForm;
     public TextField loginEmailField;
     public PasswordField loginPasswordField;
     public Button loginBtn;
 
-    // Formulario de registro de familiar
+    // registro de familiar
     public VBox familyRegisterForm;
     public TextField familyEmailField;
     public TextField familyNameField;

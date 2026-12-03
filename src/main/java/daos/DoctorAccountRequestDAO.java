@@ -9,12 +9,26 @@ import java.util.regex.Pattern;
 import java.sql.*;
 import java.util.UUID;
 
+/**
+ * DAO de las solicitudes de cuenta de médico (tabla {@code doctor_account_requests}).
+ * <p>
+ * Cuando un médico se registra, se crea una solicitud que el administrador
+ * debe aprobar o rechazar desde su panel.
+ *
+ * @author Camila Medina
+ * @version 1.1
+ */
 public class DoctorAccountRequestDAO implements DAO<DoctorAccountRequest> {
 
     private final Connection conn;
     private final ObservableList<DoctorAccountRequest> requests;
     private final ObservableList<Doctor> doctors;
 
+    /**
+     * Crea el DAO y carga las solicitudes existentes.
+     *
+     * @param doctors lista de médicos registrados (para evitar emails repetidos)
+     */
     public DoctorAccountRequestDAO(ObservableList<Doctor> doctors) {
         this.conn = DatabaseConnection.getInstance().getConnection();
         this.doctors = doctors;
@@ -22,6 +36,7 @@ public class DoctorAccountRequestDAO implements DAO<DoctorAccountRequest> {
         loadAll();
     }
 
+    /** Carga todas las solicitudes desde la base de datos. */
     private void loadAll() {
         requests.clear();
         String sql = "SELECT * FROM doctor_account_requests";
@@ -94,6 +109,14 @@ public class DoctorAccountRequestDAO implements DAO<DoctorAccountRequest> {
         create(request, () -> {}, () -> {}, () -> {});
     }
 
+    /**
+     * Crea una solicitud nueva después de validar su email y contraseña.
+     *
+     * @param request   solicitud a crear
+     * @param success   acción que se ejecuta si se crea correctamente
+     * @param fail      acción que se ejecuta si los datos no son válidos o hay un error de base de datos
+     * @param emailUsed acción que se ejecuta si el email ya pertenece a un médico o a otra solicitud
+     */
     public void create(DoctorAccountRequest request, Runnable success, Runnable fail, Runnable emailUsed) {
         if (!(validateEmail(request.getEmail()) && validatePassword(request.getPassword()))) {
             fail.run();
@@ -158,6 +181,10 @@ public class DoctorAccountRequestDAO implements DAO<DoctorAccountRequest> {
         }
     }
 
+    /**
+     * @param email email a revisar
+     * @return {@code true} si ya lo usa un médico o una solicitud pendiente
+     */
     private boolean emailRegistered(String email) {
         for (Doctor i : doctors) {
             if (i.getEmail() != null && i.getEmail().equalsIgnoreCase(email)) return true;
@@ -168,11 +195,21 @@ public class DoctorAccountRequestDAO implements DAO<DoctorAccountRequest> {
         return false;
     }
 
+    /**
+     * @param email email a validar
+     * @return {@code true} si tiene un formato de email válido
+     */
     private boolean validateEmail(String email) {
         String emailRegex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
         return email != null && Pattern.compile(emailRegex).matcher(email).matches();
     }
 
+    /**
+     * La contraseña debe tener letras y números y entre 6 y 24 caracteres.
+     *
+     * @param password contraseña a validar
+     * @return {@code true} si cumple los requisitos
+     */
     private boolean validatePassword(String password) {
         return password != null &&
                 Pattern.compile("[a-zA-Z]+").matcher(password).find() &&

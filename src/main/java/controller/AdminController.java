@@ -3,6 +3,7 @@ package controller;
 import alerta.AlertUtil;
 import daos.*;
 import model.*;
+import patterns.factory.ChartFactory;
 import views.DoctorDisplay;
 import views.PatientDisplay;
 import javafx.application.Platform;
@@ -14,6 +15,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
@@ -22,12 +24,30 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Controlador de la vista del administrador ({@code admin-view.fxml}).
+ * <p>
+ * Permite al administrador:
+ * <ul>
+ *     <li>Ver un panel general con totales y una gráfica de pastel de los usuarios.</li>
+ *     <li>Aprobar o rechazar las solicitudes de cuenta de los médicos.</li>
+ *     <li>Consultar, filtrar y eliminar médicos y pacientes.</li>
+ *     <li>Cerrar sesión y regresar a la pantalla de inicio.</li>
+ * </ul>
+ *
+ * @author Camila Medina
+ * @version 1.1
+ */
 public class AdminController {
 
     private static final String VIEW_PATH = "/com/ejemplo/consultasmedicas/view/";
 
     public Label adminNameLabel;
     public StackPane mainContent;
+
+    //gráfica de usuarios del panel general
+    public VBox usersChartContainer;
+    private PieChart usersChart;
 
     //dashboard
     public VBox dashboardSection;
@@ -61,6 +81,16 @@ public class AdminController {
 
     private Admin logged;
 
+    /**
+     * Recibe los datos de la sesión desde {@code AuthController} y carga
+     * toda la información que se muestra en la vista.
+     *
+     * @param adminDAO   DAO de administradores
+     * @param logged     administrador que inició sesión
+     * @param patientDAO DAO de pacientes
+     * @param doctorDAO  DAO de médicos (no se usa; se crea uno propio con el administrador)
+     * @param requestDAO DAO de solicitudes de cuenta de médicos
+     */
     public void setLoggedUser(AdminDAO adminDAO, Admin logged, PatientDAO patientDAO, DoctorDAO doctorDAO, DoctorAccountRequestDAO requestDAO) {
         this.logged = logged;
         this.adminDAO = adminDAO;
@@ -80,6 +110,7 @@ public class AdminController {
         loadDoctors();
         refreshRequests();
         loadDoctorRequests();
+        updateUsersChart();
 
         /*Doctor d = new Doctor("doctorprueba@gmail.com", "password1", "Prueba", "Prueba");
         doctorDAO.create(d);*/
@@ -87,6 +118,11 @@ public class AdminController {
 
     /******************************* MOSTRAR SECCIONES *****************************************/
 
+    /**
+     * Muestra el panel general con los totales y la gráfica de usuarios.
+     *
+     * @param actionEvent evento del botón del menú
+     */
     public void showDashboard(ActionEvent actionEvent) {
         refreshRequests();
         hideAllSections();
@@ -94,6 +130,11 @@ public class AdminController {
         dashboardSection.setManaged(true);
     }
 
+    /**
+     * Muestra la sección de solicitudes de médicos pendientes.
+     *
+     * @param actionEvent evento del botón del menú
+     */
     public void showPendingDoctors(ActionEvent actionEvent) {
         refreshRequests();
         hideAllSections();
@@ -101,12 +142,22 @@ public class AdminController {
         pendingDoctorsSection.setManaged(true);
     }
 
+    /**
+     * Muestra el directorio de médicos.
+     *
+     * @param actionEvent evento del botón del menú
+     */
     public void showAllDoctors(ActionEvent actionEvent) {
         hideAllSections();
         allDoctorsSection.setVisible(true);
         allDoctorsSection.setManaged(true);
     }
 
+    /**
+     * Muestra el directorio de pacientes.
+     *
+     * @param actionEvent evento del botón del menú
+     */
     public void showAllPatients(ActionEvent actionEvent) {
         hideAllSections();
         allPatientsSection.setVisible(true);
@@ -121,6 +172,12 @@ public class AdminController {
     }
 
 
+    /**
+     * Cierra la sesión y regresa a la pantalla de inicio de sesión.
+     *
+     * @param event evento del botón "Cerrar sesión"
+     * @throws IOException si no se puede cargar {@code authentication-view.fxml}
+     */
     public void logout(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_PATH + "authentication-view.fxml"));
         Parent root = loader.load();
@@ -137,8 +194,24 @@ public class AdminController {
         if (requestDAO != null) requestDAO.refresh();
     }
 
+    /** Actualiza el contador de solicitudes pendientes y la gráfica. */
     private void updatePendingCount() {
         Platform.runLater(() -> pendingDoctorsLabel.setText("" + requests.size()));
+        updateUsersChart();
+    }
+
+    /**
+     * Vuelve a dibujar la gráfica de pastel con los totales actuales
+     * de médicos, pacientes y solicitudes pendientes.
+     */
+    private void updateUsersChart() {
+        if (usersChartContainer == null || doctors == null || patients == null || requests == null) return;
+
+        Platform.runLater(() -> {
+            if (usersChart != null) usersChartContainer.getChildren().remove(usersChart);
+            usersChart = ChartFactory.createUsersPieChart(doctors.size(), patients.size(), requests.size());
+            usersChartContainer.getChildren().add(usersChart);
+        });
     }
 
     private void loadDoctorRequests() {
@@ -258,6 +331,7 @@ public class AdminController {
 
                 Platform.runLater(() ->
                         totalDoctorsLabel.setText(doctors.size() + ""));
+                updateUsersChart();
 
                 if (change.wasAdded()) {
                     for (Doctor i : change.getAddedSubList()) {
@@ -304,6 +378,11 @@ public class AdminController {
     }
 
 
+    /**
+     * Filtra el directorio de médicos por nombre, email o especialidad.
+     *
+     * @param actionEvent evento del botón o del campo de búsqueda
+     */
     public void filterDoctors(ActionEvent actionEvent) {
         String filter = searchDoctorField.getText();
 
@@ -317,12 +396,22 @@ public class AdminController {
         t.start();
     }
 
+    /**
+     * Quita el filtro del directorio de médicos.
+     *
+     * @param actionEvent evento del botón
+     */
     public void clearDoctorFilters(ActionEvent actionEvent) {
         Thread t = new Thread(this::removeDoctorFilters);
         t.start();
     }
 
 
+    /**
+     * Oculta los médicos que no coinciden con el texto buscado.
+     *
+     * @param filter texto a buscar
+     */
     public void startDoctorFilter(String filter) {
         for (Node i: allDoctorsContainer.getChildren()) {
             if (!(i instanceof DoctorDisplay)) continue;
@@ -341,6 +430,9 @@ public class AdminController {
         }
     }
 
+    /**
+     * Vuelve a mostrar todos los médicos del directorio.
+     */
     public void removeDoctorFilters() {
         for (Node i:  allDoctorsContainer.getChildren()) {
             Platform.runLater(() -> {
@@ -376,6 +468,7 @@ public class AdminController {
             while(change.next()) {
                 Platform.runLater(() ->
                         totalPatientsLabel.setText(patients.size() + ""));
+                updateUsersChart();
 
                 if (change.wasAdded()) {
 
@@ -432,6 +525,11 @@ public class AdminController {
         if (p != null) patientDAO.delete(p);
     }
 
+    /**
+     * Filtra el directorio de pacientes por nombre o email.
+     *
+     * @param actionEvent evento del botón o del campo de búsqueda
+     */
     public void filterPatients(ActionEvent actionEvent) {
         String filter = searchPatientField.getText();
         searchPatientField.clear();
@@ -443,12 +541,22 @@ public class AdminController {
         t.start();
     }
 
+    /**
+     * Quita el filtro del directorio de pacientes.
+     *
+     * @param actionEvent evento del botón
+     */
     public void clearPatientFilters(ActionEvent actionEvent) {
         Thread t = new Thread(() -> removeFilters());
         t.start();
     }
 
 
+    /**
+     * Oculta los pacientes que no coinciden con el texto buscado.
+     *
+     * @param filter texto a buscar
+     */
     public void startFilter(String filter) {
         for (Node i: patientsContainer.getChildren()) {
             if (!(i instanceof PatientDisplay)) continue;
@@ -464,6 +572,9 @@ public class AdminController {
         }
     }
 
+    /**
+     * Vuelve a mostrar todos los pacientes del directorio.
+     */
     public void removeFilters() {
         for (Node i: patientsContainer.getChildren()) {
             Platform.runLater(() -> {
@@ -473,6 +584,9 @@ public class AdminController {
         }
     }
 
+    /**
+     * Asigna el administrador actual a todos los médicos y guarda el cambio.
+     */
     public void addAdminToDoctors() {
         ObservableList<Doctor> copy = FXCollections.observableArrayList(doctors);
 

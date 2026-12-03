@@ -8,16 +8,32 @@ import model.Admin;
 import java.sql.*;
 import java.util.UUID;
 
+/**
+ * DAO de los administradores del sistema (tabla {@code administrators}).
+ * <p>
+ * Al crearse, garantiza que exista la administradora principal definida en
+ * {@link #DEFAULT_ADMIN_EMAIL} con la contraseña {@link #DEFAULT_ADMIN_PASSWORD}.
+ *
+ * @author Camila Medina
+ * @version 1.1
+ */
 public class AdminDAO implements DAO<Admin> {
 
-    // administradora principal del sistema (yo)
+    // Administradora principal del sistema
+    /** Nombre de la administradora principal. */
     public static final String DEFAULT_ADMIN_NAME = "Camila Medina";
+    /** Correo de la administradora principal. */
     public static final String DEFAULT_ADMIN_EMAIL = "camilamedina@gmail.com";
+    /** Contraseña de la administradora principal. */
     public static final String DEFAULT_ADMIN_PASSWORD = "admin666";
 
     private final Connection conn;
     private final ObservableList<Admin> administrators;
 
+    /**
+     * Crea el DAO, carga los administradores y asegura que exista
+     * la administradora principal.
+     */
     public AdminDAO() {
         this.conn = DatabaseConnection.getInstance().getConnection();
         this.administrators = FXCollections.observableArrayList();
@@ -49,6 +65,7 @@ public class AdminDAO implements DAO<Admin> {
         }
     }
 
+    /** Carga todos los administradores desde la base de datos. */
     private void loadAll() {
         administrators.clear();
         String sql = "SELECT * FROM administrators";
@@ -85,6 +102,14 @@ public class AdminDAO implements DAO<Admin> {
         create(a, () -> {}, () -> {}, () -> {});
     }
 
+    /**
+     * Crea un administrador nuevo después de validar su email y contraseña.
+     *
+     * @param a         administrador a crear
+     * @param success   acción que se ejecuta si se crea correctamente
+     * @param fail      acción que se ejecuta si los datos no son válidos o hay un error de base de datos
+     * @param emailUsed acción que se ejecuta si el email ya está registrado
+     */
     public void create(Admin a, Runnable success, Runnable fail, Runnable emailUsed) {
         if (!(validateEmail(a.getEmail()) && validatePassword(a.getPassword()))) {
             System.out.println("Email o contraseña incorrectos. No se creó la cuenta: " + a.getEmail());
@@ -148,6 +173,10 @@ public class AdminDAO implements DAO<Admin> {
         }
     }
 
+    /**
+     * @param a administrador a revisar
+     * @return {@code true} si ya existe un administrador con el mismo email
+     */
     private boolean emailRegistered(Admin a) {
         for (Admin i : administrators) {
             if (i.getEmail().equalsIgnoreCase(a.getEmail())) return true;
@@ -155,11 +184,21 @@ public class AdminDAO implements DAO<Admin> {
         return false;
     }
 
+    /**
+     * @param email email a validar
+     * @return {@code true} si tiene un formato de email válido
+     */
     private boolean validateEmail(String email) {
         String emailRegex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
         return email != null && Pattern.compile(emailRegex).matcher(email).matches();
     }
 
+    /**
+     * La contraseña debe tener letras y números y entre 6 y 24 caracteres.
+     *
+     * @param password contraseña a validar
+     * @return {@code true} si cumple los requisitos
+     */
     private boolean validatePassword(String password) {
         return password != null &&
                 Pattern.compile("[a-zA-Z]+").matcher(password).find() &&
