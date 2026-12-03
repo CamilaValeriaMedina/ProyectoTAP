@@ -86,6 +86,10 @@
                     </VBox>
                 </HBox>
 
+                <VBox fx:id="usersChartContainer" styleClass="tarjeta-grafica" spacing="8">
+                    <Label text="Usuarios del sistema" styleClass="subtitulo"/>
+                </VBox>
+
                 <VBox fx:id="pendingDoctorsSection" spacing="14">
                     <Label text="Validación de Nuevos Médicos" styleClass="subtitulo"/>
                     <VBox fx:id="pendingDoctorsContainer" spacing="12"/>
