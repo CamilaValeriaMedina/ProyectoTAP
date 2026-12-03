@@ -71,7 +71,7 @@
                            styleClass="label-normal"/>
                 </VBox>
 
-                <HBox spacing="20" alignment="STRETCH">
+                <HBox spacing="20" alignment="TOP_LEFT" fillHeight="true">
                     <VBox styleClass="info-card" spacing="14" HBox.hgrow="ALWAYS">
                         <HBox alignment="CENTER_LEFT" spacing="10">
                             <FontIcon iconLiteral="fas-user-plus" iconSize="20" iconColor="#7209B7"/>

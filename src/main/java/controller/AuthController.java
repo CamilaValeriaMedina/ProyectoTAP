@@ -35,30 +35,30 @@ public class AuthController {
     public VBox doctorRegisterForm;
     public TextField doctorEmailField;
     public TextField doctorNameField;
-    public TextField doctorSpecialtyField;
+    public TextField doctorSpecialtyField;   // mismo nombre que fx:id en el FXML
     public TextField doctorLicenseField;
     public PasswordField doctorPasswordField;
     public Button registerDoctorBtn;
     public Label doctorMessageLabel;
 
-    // registro para paciente
+    // Formulario de registro para paciente
     public VBox patientRegisterForm;
     public TextField patientEmailField;
     public TextField patientNameField;
-    public TextField patientAgeField;
-    public ComboBox<String> patientGenderBox;
-    public TextField patientGenderField;
+    public TextField patientAgeField;       // Opcional si está en el FXML
+    public ComboBox<String> patientGenderBox; // Opcional si está en el FXML
+    public TextField patientGenderField;      // campo de género que usa el FXML
     public PasswordField patientPasswordField;
     public Button registerPatientBtn;
     public Label patientMessageLabel;
 
-    // login
+    // Formulario de login
     public VBox userLoginForm;
     public TextField loginEmailField;
     public PasswordField loginPasswordField;
     public Button loginBtn;
 
-    // registro de familiar
+    // Formulario de registro de familiar
     public VBox familyRegisterForm;
     public TextField familyEmailField;
     public TextField familyNameField;
@@ -305,10 +305,19 @@ public class AuthController {
             return;
         }
 
-        if (dLogged != null) loadDoctorView(actionEvent, dLogged);
-        else if (pLogged != null) loadPatientView(actionEvent, pLogged);
-        else if (fLogged != null) loadFamilyView(actionEvent, fLogged);
-        else loadAdminView(actionEvent, aLogged);
+        try {
+            if (dLogged != null) loadDoctorView(actionEvent, dLogged);
+            else if (pLogged != null) loadPatientView(actionEvent, pLogged);
+            else if (fLogged != null) loadFamilyView(actionEvent, fLogged);
+            else loadAdminView(actionEvent, aLogged);
+        } catch (Exception e) {
+            // Si la vista no se puede cargar, se avisa en pantalla en lugar de no hacer nada
+            e.printStackTrace();
+            Throwable cause = e;
+            while (cause.getCause() != null) cause = cause.getCause();
+            AlertUtil.showErrorAlert("No se pudo abrir la vista",
+                    "Ocurrió un error al cargar la pantalla del usuario:\n" + cause);
+        }
     }
 
     private void loadFamilyView(ActionEvent event, FamilyMember logged) throws IOException {
