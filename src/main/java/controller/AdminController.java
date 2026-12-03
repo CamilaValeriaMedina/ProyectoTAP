@@ -24,6 +24,8 @@ import java.io.IOException;
 
 public class AdminController {
 
+    private static final String VIEW_PATH = "/com/ejemplo/consultasmedicas/view/";
+
     public Label adminNameLabel;
     public StackPane mainContent;
 
@@ -117,7 +119,7 @@ public class AdminController {
 
 
     public void logout(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("authentication-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_PATH + "authentication-view.fxml"));
         Parent root = loader.load();
         Scene currentScene = ((Node) event.getSource()).getScene();
         Stage stage = (Stage) currentScene.getWindow();
